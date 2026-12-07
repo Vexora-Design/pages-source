@@ -1,0 +1,19 @@
+# VEXORA portfolio v2 — design direction
+Reference: Anthropic frontend-design, vendored without modification at .agents/skills/frontend-design/SKILL.md.
+## Plan and critique
+The old site placed visual effects ahead of actual work. The revised concept is a clean studio portfolio, not a generic agency landing page. Use a split hero with one material image beside a literal headline, then lead directly into a two-column website gallery. Keep images and captions separate so neither copy nor overlays obscure the work. The 3D gallery uses a different background to establish a clear independent section.
+Rejected: full-screen WebGL hero, marquee, numbered decorative labels, gradients, scroll-triggered reveal on every section, and identical rounded SaaS cards.
+## Tokens
+- Paper #f5f5f3; white #ffffff; ink #202322; muted #575c59; divider #d5d8d5; dark contact #262b28.
+- Persian: Yekan when licensed font exists, then Vazirmatn. English: Manrope, DM Sans.
+- Layout: max 1440px, responsive gutters, 2-column image galleries, mobile single column. Text follows language direction. Images retain full color.
+- Interaction: only necessary navigation, category filters, language control, native dialog for full images. Respect reduced motion and keyboard focus.
+## Content
+Four proposed website projects are Bismark Drinks, Nutora, Nivora and Pamor. They are candidate entries rather than confirmed client engagements. Until the owner provides screenshots, render labeled placeholders. Never invent screenshots or project outcomes. Update src/portfolio.js when the owner sends assets. Existing concept imagery stays visibly labeled until replaced with confirmed original work.
+## Layout
+Header: wordmark | project sections | language
+Hero: direct headline and actions | material photograph
+Web: two-by-two large screenshot grid
+3D: category filters | image grid | native full-size viewer
+Services: three concise columns
+Contact: direct communication links; no form
