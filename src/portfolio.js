@@ -8,7 +8,6 @@ export const websites = [
 ];
 export const renders = [
  {id:'arch',category:'architecture',image:'assets/architectural-viz.webp',concept:true,title:{fa:'تجسم معماری',en:'Architectural visualization'},alt:{fa:'تصویر مفهومی تجسم معماری',en:'Conceptual architectural visualization'}},
- {id:'interior',category:'architecture',image:'assets/architectural-interior.webp',concept:true,title:{fa:'فضای داخلی',en:'Interior space'},alt:{fa:'مطالعه مفهومی فضای داخلی',en:'Conceptual interior study'}},
  {id:'material',category:'product',image:'assets/ceramic-detail.webp',concept:true,title:{fa:'جزئیات متریال',en:'Material detail'},alt:{fa:'تصویر مفهومی سطح و متریال سرامیکی',en:'Conceptual ceramic material detail'}},
  {id:'collection',category:'ceramic',image:'assets/ceramic-collection.webp',concept:true,title:{fa:'کالکشن پرسلان',en:'Porcelain collection'},alt:{fa:'تصویر مفهومی مجموعه پرسلان',en:'Conceptual porcelain collection'}}
 ];
