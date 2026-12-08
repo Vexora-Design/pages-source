@@ -76,3 +76,6 @@ Persian uses bundled OFL Vazirmatn Variable until licensed Yekan is supplied. Co
 
 ## Embla portfolio carousel
 Embla 8.6.0 (the engine used by shadcn/ui) controls all render and case-study carousels through a shared DOM adapter, preserving static HTML. Supports RTL, swipe, mouse drag, snap navigation, pagination and reduced motion. Software cards share the website card visual system with scope tags and one project CTA. Native scrolling is a fallback only before initialization.
+
+## Project experience redesign
+Edge-to-edge card images, unfiltered Embla render gallery, full-width Why Vexora after hero, expanded contact with corrected Instagram handle. Static service and project pages have shared navigation, native mobile menu and BreadcrumbList structured data. Project hero uses full-width primary color and existing cover image; capability cards use conceptual SVG illustrations mapped to the relevant work type, not invented screenshots.
