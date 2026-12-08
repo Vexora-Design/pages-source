@@ -85,3 +85,6 @@ Primary burnt orange #C2410C, amber accent #F2A43A, cream #FFF6E9, coffee #42271
 
 ## Navy and amber palette trial
 Requested base palette: #000000, #14213D, #FCA311, #E5E5E5, #FFFFFF. White canvas, navy structure, black text, amber actions with black labels. Derived shades used for hover and subtle surfaces. Retains the shared footer. Warm palette remains available in the previous commit for comparison.
+
+## Navy illustrations and deep amber accent
+Accent: rgb(170 98 9), #AA6209. White labels on accent actions (contrast 4.71:1), white text on navy sections. All ten service/capability SVGs use navy, navy tints and neutral white/gray only. The previous palette remains in Git history.
