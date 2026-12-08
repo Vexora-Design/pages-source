@@ -53,8 +53,10 @@ assert.equal(renders.length,5);
 assert.equal(projects.flatMap(getProjectImages).length+renders.length,16);
 
 assert.ok(app.includes('data-carousel-track')&&app.includes('servicesUrl'));
-assert.ok(readFileSync(path.join(root,'src/carousel.js'),'utf8').includes('scrollBy'));
-assert.ok(readFileSync(path.join(root,'src/styles.css'),'utf8').includes('scroll-snap-type:x mandatory'));
+const carouselSource=readFileSync(path.join(root,'src/carousel.js'),'utf8');
+for(const marker of ['EmblaCarousel','scrollNext','scrollPrev','scrollSnapList','reInit'])assert.ok(carouselSource.includes(marker));
+assert.ok(!carouselSource.includes('scrollBy'));
+assert.ok(readFileSync(path.join(root,'src/styles.css'),'utf8').includes('[data-embla]'));
 
 assert.equal(services.length,6);
 for(const lang of ['fa','en']){
@@ -87,3 +89,8 @@ console.log('OK bundled Persian font and responsive navigation');
 for(const p of websites.filter(p=>p.image&&p.url)){for(const lang of ['fa','en']){assert.ok(p.card?.summary[lang]);assert.equal(p.card.tags[lang].length,4);}}
 assert.ok(app.includes('website-card')&&app.includes('website-detail-button')&&app.includes('website-live-button')&&app.includes('webProjectGrid'));
 console.log('OK dedicated website cards, bilingual summaries and service tags');
+
+assert.equal(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).dependencies['embla-carousel'],'8.6.0');
+assert.ok(app.includes('softwareProjectGrid')&&app.includes('software-card')&&app.includes('data-carousel-viewport')&&app.includes('data-carousel-dots'));
+for(const p of software.filter(p=>p.image))for(const lang of ['fa','en'])assert.equal(p.card.tags[lang].length,4);
+console.log('OK Embla engine and software portfolio cards');

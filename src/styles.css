@@ -381,3 +381,27 @@ body{background:var(--paper)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.website-image:hover img{transform:scale(1.025)}.website-image:hover .website-preview-control{background:var(--primary);color:white;border-color:var(--primary)}}
 @media(max-width:540px){#websites .website-grid{gap:16px}.website-preview{padding:8px 8px 0}.website-card-body{padding:14px;gap:8px}.website-card-body h3{font-size:22px}.website-summary{min-height:0;font-size:13px;line-height:1.7}.website-tags{margin-bottom:2px}.website-tags li{font-size:11px}.website-actions{padding-top:10px;gap:8px}.website-actions a{font-size:13px;min-height:44px}.website-browser-bar{min-height:28px}.website-image{aspect-ratio:16/10}}
 @media(max-width:350px){.website-actions a{font-size:11px;gap:4px}.website-card-body{padding:12px}}
+
+/* Software cards share the web portfolio visual system, not the old horizontal list. */
+.software-section .software-grid{align-items:stretch;gap:22px}
+.software-section .software-card{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.software-card .website-actions{grid-template-columns:1fr}
+.software-card .website-image{aspect-ratio:16/10}
+.software-card .website-summary{min-height:0}
+.software-card .website-card-body{flex:1}
+@media(max-width:540px){.software-section .software-grid{gap:16px}.software-section .software-card{display:flex}.software-card .website-card-body{padding:14px}.software-card .website-image{aspect-ratio:16/10}}
+/* Embla owns horizontal movement. The native scroll-snap is only a no-JS fallback. */
+.carousel-viewport{width:100%;min-width:0;overflow:hidden}
+[data-embla] .carousel-viewport{overflow:hidden;touch-action:pan-y pinch-zoom}
+[data-embla] .carousel-track,[data-embla] .render-grid.carousel-track{display:flex;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;touch-action:pan-y pinch-zoom;gap:0;padding:0;align-items:start;margin-inline-start:-16px;cursor:grab}
+[data-embla] .carousel-track:active{cursor:grabbing}
+[data-embla] .carousel-track>[data-slide]{flex:0 0 calc(100% / 3);min-width:0;padding-inline-start:16px;scroll-snap-align:none}
+[data-embla] .case-media.carousel-track>[data-slide]{flex:0 0 100%}
+[data-embla] .render-card img{user-select:none;-webkit-user-drag:none}
+.carousel-dots{display:none;align-items:center;justify-content:center;gap:2px;margin-top:8px;flex-wrap:wrap}
+[data-carousel-ready] .carousel-dots:not([hidden]){display:flex}
+.carousel-dot{width:32px;height:40px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.carousel-dot::before{content:'';display:block;width:8px;height:8px;border-radius:20px;background:var(--line);transition:width .2s,background .2s}
+.carousel-dot[aria-pressed=true]::before{width:23px;background:var(--primary)}
+@media(max-width:900px){[data-embla] .render-grid.carousel-track>[data-slide]{flex-basis:50%}}
+@media(max-width:540px){[data-embla] .render-grid.carousel-track>[data-slide]{flex-basis:100%}}
