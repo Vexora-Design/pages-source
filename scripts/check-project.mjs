@@ -127,3 +127,7 @@ assert.ok(!brandCss.includes('#fca311'));
 console.log('OK balanced navy and amber illustrations');
 
 for(const name of ['web','seo','software','visual','3d','ceramic','portal','layout','analytics','workflow']){const svg=readFileSync(path.join(root,'public/assets/services',name+'.svg'),'utf8');for(const color of ['#14213d','#aa6209','#eef1f6'])assert.ok(svg.includes(color),name+' missing '+color);}
+
+assert.ok(brandCss.includes('--footer-bg:#1b1b1b')&&brandCss.includes('footer-contact-value'));
+for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});assert.equal((html.match(/class="footer-contact-value"/g)||[]).length,4);assert.equal((html.match(/class="footer-contact-icon"/g)||[]).length,4);assert.ok(html.includes('dir="ltr">emad.gh.09@gmail.com'));}
+console.log('OK neutral footer and isolated contact values');
