@@ -77,3 +77,9 @@ assert.ok(app.includes('assets/services/')&&app.includes('BrandIcon'));
 const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#0f766e','--accent:#c47a3a','--paper:#f4f1ea'])assert.ok(brandCss.includes(token));
 for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});for(const s of services)assert.ok(html.includes('assets/services/'+s.id+'.svg'));assert.ok(html.includes('process-marker')&&html.includes('brand-icon'));}
 console.log('OK brand color tokens, six SVG illustrations and bilingual icons');
+
+const responsiveCss=readFileSync(path.join(root,'src/styles.css'),'utf8');
+assert.ok(responsiveCss.includes('Vazirmatn Variable')&&!responsiveCss.includes('/fonts/Yekan.woff2'));
+assert.equal(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).dependencies['@fontsource-variable/vazirmatn'],'5.2.8');
+assert.ok(app.includes('header-cta')&&responsiveCss.includes('@media(max-width:1000px)'));
+console.log('OK bundled Persian font and responsive navigation');

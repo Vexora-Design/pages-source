@@ -16,11 +16,12 @@ export function initFancybox(){
   Fancybox.unbind(selector);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rtl=document.documentElement.lang==='fa';
+  const compact=window.matchMedia('(max-width: 600px)').matches;
   Fancybox.bind(selector,{
    ...(rtl?{l10n:fa}:{}),
    zoomEffect:!reduced,
    ...(reduced?{showClass:false,hideClass:false}:{}),
-   Carousel:{Toolbar:{display:{left:['counter'],middle:['zoomIn','zoomOut','toggle1to1'],right:['download','fullscreen','thumbs','close']}}}
+   Carousel:{Toolbar:{display:{left:['counter'],middle:compact?[]:['zoomIn','zoomOut','toggle1to1'],right:compact?['thumbs','close']:['download','fullscreen','thumbs','close']}}}
   });
  }
  bind();
@@ -28,4 +29,5 @@ export function initFancybox(){
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
  const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
  mq.addEventListener('change',bind);
+ window.matchMedia('(max-width: 600px)').addEventListener('change',bind);
 }
