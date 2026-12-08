@@ -94,3 +94,11 @@ assert.equal(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).dep
 assert.ok(app.includes('softwareProjectGrid')&&app.includes('software-card')&&app.includes('data-carousel-viewport')&&app.includes('data-carousel-dots'));
 for(const p of software.filter(p=>p.image))for(const lang of ['fa','en'])assert.equal(p.card.tags[lang].length,4);
 console.log('OK Embla engine and software portfolio cards');
+
+assert.ok(!app.includes('website-browser-bar')&&!app.includes('changeFilter'));
+assert.ok(app.indexOf('id="why"')<app.indexOf('id="websites"'));
+assert.ok(app.includes('vexorastudio.ir/')&&app.includes('expanded-contact'));
+const staticShell=readFileSync(path.join(root,'scripts/site-shell.mjs'),'utf8');
+assert.ok(staticShell.includes('BreadcrumbList')&&staticShell.includes('static-mobile-menu'));
+for(const name of ['portal','layout','analytics','workflow'])assert.ok(existsSync(path.join(root,'public/assets/services',name+'.svg')));
+console.log('OK simplified cards, full-width Why, contact and static page navigation');
