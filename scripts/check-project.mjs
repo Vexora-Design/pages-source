@@ -76,7 +76,7 @@ assert.ok(app.includes('visual-service-grid')&&app.includes('why-mosaic'));
 for(const s of services){assert.ok(existsSync(path.join(root,'public/assets/services',s.id+'.svg')));assert.ok(iconMarkup(s.id).includes('<svg'));}
 assert.equal(reasonIcons.length,4);assert.equal(processIcons.length,4);
 assert.ok(app.includes('assets/services/')&&app.includes('BrandIcon'));
-const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#14213d','--accent:#fca311','--paper:#ffffff'])assert.ok(brandCss.includes(token));
+const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#14213d','--accent:#aa6209','--paper:#ffffff'])assert.ok(brandCss.includes(token));
 for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});for(const s of services)assert.ok(html.includes('assets/services/'+s.id+'.svg'));assert.ok(html.includes('process-marker')&&html.includes('brand-icon'));}
 console.log('OK brand color tokens, six SVG illustrations and bilingual icons');
 
@@ -120,4 +120,8 @@ for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',orig
 assert.ok(brandCss.includes('--primary:#14213d')&&!brandCss.includes('#0f766e'));
 console.log('OK warm palette and shared bilingual footer');
 
-assert.ok(brandCss.includes('--primary:#14213d')&&brandCss.includes('--accent:#fca311')&&brandCss.includes('--paper:#ffffff'));
+assert.ok(brandCss.includes('--primary:#14213d')&&brandCss.includes('--accent:#aa6209')&&brandCss.includes('--paper:#ffffff'));
+
+for(const name of ['web','seo','software','visual','3d','ceramic','portal','layout','analytics','workflow']){const svg=readFileSync(path.join(root,'public/assets/services',name+'.svg'),'utf8');for(const color of svg.match(/#[0-9a-f]{6}\b/gi)||[])assert.ok(['#14213d','#e5e5e5','#ffffff','#b9c3d5','#eef1f6'].includes(color.toLowerCase()),'Unexpected illustration color '+color);}
+assert.ok(!brandCss.includes('#fca311'));
+console.log('OK navy monochrome illustrations and deep amber accent');
