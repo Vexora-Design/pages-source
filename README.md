@@ -82,3 +82,6 @@ Edge-to-edge card images, unfiltered Embla render gallery, full-width Why Vexora
 
 ## Warm brand identity and footer
 Primary burnt orange #C2410C, amber accent #F2A43A, cream #FFF6E9, coffee #42271E. Replaces teal in the visible UI, effects, favicon and all ten service/capability SVGs. Portfolio photographs are unchanged. Shared footer data powers the home, service and project pages in both languages, with responsive columns and existing contact links.
+
+## Navy and amber palette trial
+Requested base palette: #000000, #14213D, #FCA311, #E5E5E5, #FFFFFF. White canvas, navy structure, black text, amber actions with black labels. Derived shades used for hover and subtle surfaces. Retains the shared footer. Warm palette remains available in the previous commit for comparison.
