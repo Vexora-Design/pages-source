@@ -279,3 +279,12 @@ body{background:var(--paper)}
 .highlight-marker .service-index{margin:0;color:var(--accent-ink)}
 .case-detail h2{color:var(--ink)}
 @media(max-width:540px){.icon-heading{gap:9px}.icon-heading .icon-chip{width:36px;height:36px}.tile-title{gap:9px}.visual-tile-copy{padding:16px}.service-feature .service-art-inset{width:110px}.visual-jump a{font-size:12px;min-height:54px}.visual-jump a .icon-chip{width:26px;height:26px}}
+
+/* Preserve illustration geometry even on narrow Bento tiles. */
+.visual-service-tile .service-art .service-illustration{object-fit:contain;background:var(--primary-tint)}
+.tile-visual .service-art .service-illustration,.tile-ceramic .service-art .service-illustration{background:var(--accent-tint)}
+.why-tags>.icon-chip,.why-tags .icon-chip{display:grid;place-items:center;min-width:36px}
+.visual-why :focus-visible,.visual-final :focus-visible,.contact :focus-visible{outline-color:#a6e0d1}
+.visual-jump a{min-width:0;overflow-wrap:anywhere}
+.visual-jump a .icon-chip{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.visual-tile-link:hover .service-art img{transform:none}}
