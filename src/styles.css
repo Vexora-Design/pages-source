@@ -20,3 +20,16 @@
 .software-section{border-top:1px solid var(--line)}.software-section .web-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.software-section .project-wordmark{font-size:clamp(20px,2.4vw,36px)}.project-caption{flex-wrap:wrap}.project-caption h3 a{display:inline;min-width:0;min-height:0}.project-caption h3 a:hover{text-decoration:underline}.project-caption .project-details{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px}.render-card .image-button{aspect-ratio:var(--render-ratio,3/2)}.render-card img{object-fit:contain;background:#dfe3df}.case-header{padding-block:20px;border-bottom:1px solid var(--line)}.case-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.case-main{padding-block:clamp(40px,7vw,100px)}.case-intro{display:grid;gap:20px;max-width:780px}.case-intro h1{overflow-wrap:anywhere}.case-intro p{font-size:18px}.case-label{font-size:13px;color:var(--muted)}.case-media{margin-block:36px;display:grid;gap:24px}.case-media img{width:100%;height:auto;max-height:85vh;object-fit:contain;background:#e8ebe8;border-radius:4px}.case-media figcaption{font-size:13px;color:var(--muted);padding-block:8px}.case-empty{margin-block:36px;padding:32px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}.case-detail{padding-block:24px;border-top:1px solid var(--line)}.case-detail ul{padding-inline-start:24px}.case-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px}.case-links a{text-decoration:underline;text-underline-offset:4px}.case-footer{border-top:1px solid var(--line)}
 @media(max-width:820px){.software-section .web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.software-section .web-grid{grid-template-columns:1fr}}
+
+/* Native MPA navigation; no router interception, no loading overlay. */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:180ms ease-in both vexora-page-out}
+ ::view-transition-new(root){animation:360ms cubic-bezier(.22,1,.36,1) both vexora-page-in}
+ @keyframes vexora-page-out{to{opacity:0;transform:translateY(-5px)}}
+ @keyframes vexora-page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ .lightbox[open]{animation:vexora-dialog-in 220ms cubic-bezier(.22,1,.36,1) both}
+ @keyframes vexora-dialog-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+html.lenis,html.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
