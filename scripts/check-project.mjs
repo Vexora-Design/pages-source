@@ -102,3 +102,9 @@ const staticShell=readFileSync(path.join(root,'scripts/site-shell.mjs'),'utf8');
 assert.ok(staticShell.includes('BreadcrumbList')&&staticShell.includes('static-mobile-menu'));
 for(const name of ['portal','layout','analytics','workflow'])assert.ok(existsSync(path.join(root,'public/assets/services',name+'.svg')));
 console.log('OK simplified cards, full-width Why, contact and static page navigation');
+
+const projectCards=app.slice(app.indexOf(' function webProjectGrid'),app.indexOf(' return <div id="home">'));
+assert.equal((projectCards.match(/className="website-image" href=\{projectUrl\(item\)\}/g)||[]).length,2);
+for(const marker of ['data-fancybox','SpotlightCard','website-preview-control','website-image-count','images.slice'])assert.ok(!projectCards.includes(marker),'Unexpected project-card interaction: '+marker);
+assert.ok(app.includes('data-fancybox="renders"'));
+console.log('OK direct project cover navigation; dedicated galleries retained');
