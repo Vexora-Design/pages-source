@@ -1,3 +1,4 @@
+import {footerContent} from '../src/footer-content.js';
 // Shared, accessible navigation for static project and service pages.
 const l=(lang,fa,en)=>lang==='fa'?fa:en;
 export function siteHeader({lang,base,alternate,esc,current}){
@@ -17,4 +18,11 @@ export function breadcrumbSchema({origin,base,lang,items}){
 export function capabilityVisual(project,index){
  const maps={rafel:['web','seo','portal','layout','ceramic','visual'],hakvan:['web','ceramic','visual','3d'],impiana:['web','ceramic','visual','3d'],'accounting-tools':['analytics','software','visual','analytics'],'ceramiq-profiler':['ceramic','software','analytics','software'],'motor-management':['software','workflow','visual','analytics'],'stock-catalog-creator':['ceramic','analytics','visual'],'cardex-analyzer':['analytics','analytics','analytics','analytics']};
  return maps[project]?.[index]||'software';
+}
+
+export function siteFooter({lang,base,esc}){
+ const c=footerContent(lang,base);
+ const groups=c.groups.map((group,i)=>'<div class="footer-column"><h2>'+esc(i===0?c.work:c.services)+'</h2><ul>'+group.map(item=>'<li><a href="'+esc(item.href)+'">'+esc(item.label)+'</a></li>').join('')+'</ul></div>').join('');
+ const channels=c.channels.map(item=>'<li><a href="'+esc(item.href)+'"'+(item.href.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'><span>'+esc(item.label)+'</span><b dir="ltr">'+esc(item.value)+'</b></a></li>').join('');
+ return '<footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><a class="brand" href="'+esc(base)+'" aria-label="VEXORA"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4.5 8h10l6.4 14.6L28 8h9.5L24 35h-6.2L4.5 8Z" fill="currentColor"/></svg><span>VEXORA<span class="brand-dot">.</span></span></a><p>'+esc(c.description)+'</p></div>'+groups+'<div class="footer-column footer-channels"><h2>'+esc(c.contact)+'</h2><ul>'+channels+'</ul></div></div><div class="wrap footer-bottom"><span>© '+new Date().getFullYear()+' VEXORA Design</span><a href="#main">'+esc(c.top)+' ↑</a></div></footer>';
 }

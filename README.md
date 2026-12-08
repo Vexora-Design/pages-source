@@ -79,3 +79,6 @@ Embla 8.6.0 (the engine used by shadcn/ui) controls all render and case-study ca
 
 ## Project experience redesign
 Edge-to-edge card images, unfiltered Embla render gallery, full-width Why Vexora after hero, expanded contact with corrected Instagram handle. Static service and project pages have shared navigation, native mobile menu and BreadcrumbList structured data. Project hero uses full-width primary color and existing cover image; capability cards use conceptual SVG illustrations mapped to the relevant work type, not invented screenshots.
+
+## Warm brand identity and footer
+Primary burnt orange #C2410C, amber accent #F2A43A, cream #FFF6E9, coffee #42271E. Replaces teal in the visible UI, effects, favicon and all ten service/capability SVGs. Portfolio photographs are unchanged. Shared footer data powers the home, service and project pages in both languages, with responsive columns and existing contact links.
