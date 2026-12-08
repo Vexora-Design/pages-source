@@ -3,12 +3,13 @@ import path from 'node:path';
 import { websites, software, projects, isIndexableProject, renders } from '../src/portfolio.js';
 import {services,serviceCopy} from '../src/services.js';
 import {serviceVisuals,visualCopy} from '../src/service-visuals.js';
+import {iconMarkup,reasonIcons,processIcons} from '../src/brand-icons.js';
 import {renderServicesPage} from './services-page.mjs';
 import { getProjectImages, moveGalleryIndex } from '../src/gallery.js';
 import assert from 'node:assert/strict';
 import {orderRevealItems,revealDelay} from '../src/reveal-order.js';
 const root=path.resolve(import.meta.dirname,'..');
-const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/portfolio-actual.js','src/services.js','src/service-visuals.js','src/carousel.js','scripts/services-page.mjs','src/gallery.js','src/motion.js','src/reveal.js','src/reveal-order.js','src/components/reactbits/SpotlightCard.jsx','src/components/reactbits/Magnet.jsx','src/components/reactbits/GradientText.jsx','src/components/reactbits/SideRays.jsx','src/fancybox.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
+const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/portfolio-actual.js','src/services.js','src/service-visuals.js','src/brand-icons.js','src/carousel.js','scripts/services-page.mjs','src/gallery.js','src/motion.js','src/reveal.js','src/reveal-order.js','src/components/reactbits/SpotlightCard.jsx','src/components/reactbits/Magnet.jsx','src/components/reactbits/GradientText.jsx','src/components/reactbits/SideRays.jsx','src/fancybox.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
 let pass=true;
 for(const file of files){const ok=existsSync(path.join(root,file));console.log((ok?'OK':'MISSING')+' '+file);pass&&=ok;}
 const app=readFileSync(path.join(root,'src/App.jsx'),'utf8');
@@ -69,3 +70,10 @@ assert.equal(Object.keys(serviceVisuals).length,6);
 for(const v of Object.values(serviceVisuals))if(v.image)assert.ok(existsSync(path.join(root,'public/assets/portfolio',v.image)));
 for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});assert.equal((html.match(/class="service-expand"/g)||[]).length,6);assert.ok(html.includes('service-hero-mosaic')&&html.includes('id="why"'));}
 assert.ok(app.includes('visual-service-grid')&&app.includes('why-mosaic'));
+
+for(const s of services){assert.ok(existsSync(path.join(root,'public/assets/services',s.id+'.svg')));assert.ok(iconMarkup(s.id).includes('<svg'));}
+assert.equal(reasonIcons.length,4);assert.equal(processIcons.length,4);
+assert.ok(app.includes('assets/services/')&&app.includes('BrandIcon'));
+const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#0f766e','--accent:#c47a3a','--paper:#f4f1ea'])assert.ok(brandCss.includes(token));
+for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});for(const s of services)assert.ok(html.includes('assets/services/'+s.id+'.svg'));assert.ok(html.includes('process-marker')&&html.includes('brand-icon'));}
+console.log('OK brand color tokens, six SVG illustrations and bilingual icons');

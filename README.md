@@ -67,3 +67,6 @@ Bilingual services pages are generated at `/services/` and `/en/services/`. The 
 
 ## Visual services redesign
 Use existing portfolio photography and screenshots, a clearly conceptual SEO workflow graphic, an asymmetric image-led service grid and compact why-Vexora feature. Dedicated service pages use alternating media/copy blocks, native details disclosure for full service scope, bilingual static HTML and linked projects. No new fabricated imagery or claimed metrics. Keep both services routes and the original source content.
+
+## VEXORA color and icon system
+60/30/10 is used as a design heuristic: warm ivory #F4F1EA dominant, warm secondary surfaces #E7E1D7 and ink #202427, primary teal #0F766E for actions and interactive states, restrained copper #C47A3A for emphasis (darker #8B4B1F for text). Dark teal #183B39 anchors conversion sections. Original line SVG icons shared across React and generated HTML; six lightweight service illustrations in public/assets/services, existing portfolio imagery remains in service detail pages. The SEO illustration is conceptual, not a performance claim.
