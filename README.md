@@ -43,3 +43,6 @@ The main branch contains the new portfolio; the previous design is preserved at 
 The official Anthropic frontend-design skill is included in `.agents/skills/frontend-design/` with its license. See `design-system/PORTFOLIO-V2.md` for current decisions. Old design documents are retained as historical references only.
 ## Deployment
 Source and production output remain separate. Push source to main; the source publishing workflow uses the optional VEXORA_DEPLOY_TOKEN. Alternatively use the build repository Actions workflow Rebuild VEXORA from official source. Preserve CNAME and do not deploy to emadgh/emadgh.github.io.
+
+### Multiple screenshots and full-resolution renders
+A website entry can provide optional `images` (array of objects containing `image` and bilingual `alt`) in addition to its cover `image`. The gallery shows the cover and subsequent screenshots with keyboard and button navigation. A render may provide `thumbnail` to avoid loading a high-resolution original in the grid; the viewer and original-file link use `image`. Run `npm run check` to verify every referenced asset and bilingual alt text.
