@@ -46,3 +46,6 @@ Source and production output remain separate. Push source to main; the source pu
 
 ### Multiple screenshots and full-resolution renders
 A website entry can provide optional `images` (array of objects containing `image` and bilingual `alt`) in addition to its cover `image`. The gallery shows the cover and subsequent screenshots with keyboard and button navigation. A render may provide `thumbnail` to avoid loading a high-resolution original in the grid; the viewer and original-file link use `image`. Run `npm run check` to verify every referenced asset and bilingual alt text.
+
+## Portfolio v3: static project pages and SEO
+Both build commands prerender the Persian homepage and generate bilingual HTML case studies at /projects/<id>/ and /en/projects/<id>/. Project detail pages do not require JavaScript. Development server does not generate these static routes; use npm run build:local and npm run preview to review them. Software projects are separated from website concepts. Set reviewed: true only after real images and descriptions are approved; incomplete pages remain noindex and are excluded from sitemap.xml. Canonical origin follows the published CNAME vexorastudio.ir. Home hydration preserves the existing language preference. The Vite SSR bundle is temporary and not deployed.
