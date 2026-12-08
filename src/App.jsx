@@ -20,6 +20,7 @@ function Brand(){return <a className="brand" href="#home" aria-label="VEXORA"><s
 function App(){
  const [lang,setLang]=useState(initialLanguage),[menu,setMenu]=useState(false),[filter,setFilter]=useState('all');
  const renderGrid=useRef(null),motionRef=useRef(null);
+ useEffect(()=>{import('./carousel.js').then(m=>m.initCarousels()).catch(()=>{})},[]);
  useEffect(()=>{let cancelled=false,cleanup;import('./motion.js').then(m=>{if(!cancelled){motionRef.current=m;cleanup=m.initMotion()}}).catch(()=>{});return()=>{cancelled=true;cleanup?.();motionRef.current=null}},[]);
  function changeFilter(value){if(value===filter)return;const motion=motionRef.current;if(motion)motion.animateGallery(renderGrid.current,()=>setFilter(value));else setFilter(value)}
  const svc=serviceCopy[lang];
