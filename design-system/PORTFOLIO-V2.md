@@ -23,3 +23,6 @@ Use a visible expand affordance, native modal with previous/next buttons and dir
 
 ## Portfolio v3
 Split commercial web concepts from software and custom tools. Project pages use a real HTML document with a direct title, concise description, full uncropped images, actual project facts, and a return path. Use noindex until reviewed original imagery is present. The homepage is prerendered at build time for crawlers and hydrated for interaction. Keep project pages usable without JavaScript. No invented outcomes, clients, screenshots or performance metrics. Gallery entries may declare a CSS aspect ratio (e.g. 4 / 5 or 16 / 9); thumbnails retain original composition.
+
+## Motion system
+GSAP + ScrollTrigger: one intro sequence and restrained once-only viewport reveals. Lenis: optional desktop wheel smoothing; native touch, anchors, keyboard, and history remain intact. Native same-origin cross-document View Transitions: 180ms exit, 360ms entry with normal navigation fallback. Gallery filter: short exit and entry. No loading mask or required JS for content. Respect reduced motion, avoid smooth scrolling in dialogs, and do not animate every hover. Shared motion module src/motion.js is lazily loaded on home and static case studies.
