@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ArrowUpLeft, Menu, X, ImageIcon, Maximize2, ExternalLink, Images, Phone, Mail, MessageCircle, Instagram, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowUpLeft, Menu, X, ImageIcon, Maximize2, ExternalLink, Phone, Mail, MessageCircle, Instagram, CheckCircle2 } from 'lucide-react';
 import { websites, software, renders } from './portfolio.js';
-import { getProjectImages } from './gallery.js';
 import { services, serviceCopy } from './services.js';
 import { serviceVisuals, visualCopy } from './service-visuals.js';
 import { iconMarkup, reasonIcons } from './brand-icons.js';
@@ -32,18 +31,16 @@ function App(){
  useEffect(()=>{if(document.cookie.split(';').some(x=>x.trim()==='vexora_lang=en'))setLang('en')},[]);
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.body.dataset.language=lang;document.cookie='vexora_lang='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax';},[lang]);
  function projectUrl(item){return base+(lang==='en'?'en/':'')+'projects/'+item.id+'/'}
- function webProjectGrid(items){return <div className="web-grid website-grid">{items.map(item=>{const images=getProjectImages(item);return <article className="web-card website-card" key={item.id}>
+ function webProjectGrid(items){return <div className="web-grid website-grid">{items.map(item=>{return <article className="web-card website-card" key={item.id}>
  <div className="website-preview" style={{'--project-color':item.color}}>
- <a className="website-image" href={asset(item.image)} data-fancybox={'project-'+item.id} data-caption={item.alt[lang]} data-thumb-src={asset(item.image)} aria-label={t.preview+' '+item.name}><img src={asset(item.image)} alt={item.alt[lang]} loading="lazy" decoding="async"/><span className="website-preview-control"><Maximize2 size={16}/></span>{images.length>1&&<span className="website-image-count"><Images size={14}/>{images.length}</span>}</a>
- {images.slice(1).map(im=><a key={im.image} hidden href={asset(im.image)} data-fancybox={'project-'+item.id} data-caption={im.alt[lang]} data-thumb-src={asset(im.image)} aria-label={im.alt[lang]}/>)}
+ <a className="website-image" href={projectUrl(item)} aria-label={t.details+' — '+item.name}><img src={asset(item.image)} alt={item.alt[lang]} loading="lazy" decoding="async"/></a>
  </div>
  <div className="website-card-body"><h3 dir="ltr">{item.name}</h3><p className="website-summary">{item.card?.summary[lang]||item.description[lang]}</p><ul className="website-tags" aria-label={lang==='fa'?'حوزه‌های پروژه':'Project scope'}>{(item.card?.tags[lang]||[]).map(tag=><li key={tag}>{tag}</li>)}</ul>
  <div className="website-actions"><a className="website-detail-button" href={projectUrl(item)}>{t.details}<Arrow size={16}/></a><a className="website-live-button" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={t.projectLive+' '+item.name}>{t.projectLive}<ExternalLink size={15}/></a></div>
  </div></article>})}</div>}
- function softwareProjectGrid(items){return <div className="web-grid software-grid">{items.map(item=>{const images=getProjectImages(item);return <article className="web-card website-card software-card" key={item.id}>
+ function softwareProjectGrid(items){return <div className="web-grid software-grid">{items.map(item=>{return <article className="web-card website-card software-card" key={item.id}>
  <div className="website-preview software-preview" style={{'--project-color':item.color}}>
- <a className="website-image" href={asset(item.image)} data-fancybox={'project-'+item.id} data-caption={item.alt[lang]} data-thumb-src={asset(item.image)} aria-label={t.preview+' '+item.name}><img src={asset(item.image)} alt={item.alt[lang]} loading="lazy" decoding="async"/><span className="website-preview-control"><Maximize2 size={16}/></span>{images.length>1&&<span className="website-image-count"><Images size={14}/>{images.length}</span>}</a>
- {images.slice(1).map(im=><a key={im.image} hidden href={asset(im.image)} data-fancybox={'project-'+item.id} data-caption={im.alt[lang]} data-thumb-src={asset(im.image)} aria-label={im.alt[lang]}/>)}
+ <a className="website-image" href={projectUrl(item)} aria-label={t.details+' — '+item.name}><img src={asset(item.image)} alt={item.alt[lang]} loading="lazy" decoding="async"/></a>
  </div><div className="website-card-body"><h3 dir="ltr">{item.name}</h3><p className="website-summary">{item.description[lang]}</p><ul className="website-tags" aria-label={lang==='fa'?'قابلیت‌ها':'Capabilities'}>{(item.card?.tags[lang]||[]).map(tag=><li key={tag}>{tag}</li>)}</ul><div className="website-actions"><a className="website-detail-button" href={projectUrl(item)}>{t.details}<Arrow size={16}/></a></div></div></article>})}</div>}
 
  return <div id="home">
