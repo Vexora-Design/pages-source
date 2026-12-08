@@ -8,12 +8,12 @@ export const services=[
       "en": "Web design & development"
     },
     "lead": {
-      "fa": "وب‌سایت شما باید مسیر آشنایی با برند تا اقدام مشتری را ساده کند؛ نه اینکه فقط ویترین زیبایی باشد.",
-      "en": "Your website should simplify the journey from discovery to action, not merely look attractive."
+      "fa": "ساختار صفحات، رابط کاربری و امکانات سایت را براساس نوع محصولات و نحوه مراجعه مشتریان طراحی و پیاده‌سازی می‌کنیم.",
+      "en": "We design and implement site structure, interfaces and features around the products and how customers use the site."
     },
     "value": {
-      "fa": "ارائه حرفه‌ای محصولات، دسترسی سریع به اطلاعات و مسیر روشن تماس یا خرید.",
-      "en": "Professional product presentation, fast access to information and clear enquiry or purchase paths."
+      "fa": "مشتری می‌تواند محصول موردنظر را پیدا کند، مشخصات آن را بررسی کند و از طریق سایت درخواست خرید یا مشاوره ثبت کند؛ متناسب با امکاناتی که در پروژه تعریف می‌شود.",
+      "en": "Customers can find products, review specifications and submit sales or consultation enquiries, depending on the agreed features."
     },
     "items": {
       "fa": [
@@ -39,16 +39,16 @@ export const services=[
     "id": "seo",
     "icon": "search",
     "title": {
-      "fa": "سئو و رشد حضور دیجیتال",
-      "en": "SEO & digital visibility"
+      "fa": "سئو و بهینه‌سازی سایت",
+      "en": "SEO & website optimization"
     },
     "lead": {
-      "fa": "از ساختار فنی تا محتوای محصول، سایت را برای موتورهای جست‌وجو و نیاز واقعی مخاطبان آماده می‌کنیم.",
-      "en": "Prepare the website for search engines and real audience needs, from technical structure to product content."
+      "fa": "وضعیت خزش و ایندکس صفحات، عبارت‌های جست‌وجو، محتوای محصولات و مشکلات فنی سایت را بررسی می‌کنیم و اصلاحات لازم را اولویت‌بندی می‌کنیم.",
+      "en": "We review crawling, indexing, search queries, product content and technical issues, then prioritize fixes."
     },
     "value": {
-      "fa": "دیده‌شدن هدفمند و ایجاد زیرساختی برای رشد قابل پیگیری، بدون وعده رتبه تضمینی.",
-      "en": "Build relevant visibility and a measurable growth foundation, without guaranteed rankings."
+      "fa": "گزارش وضعیت صفحات و تغییرات انجام‌شده، مبنای پیگیری نمایش و کلیک در نتایج جست‌وجو است. رتبه و زمان ایندکس قابل تضمین نیست.",
+      "en": "Reports on page status and completed changes support tracking search impressions and clicks. Rankings and indexing times cannot be guaranteed."
     },
     "items": {
       "fa": [
@@ -76,12 +76,12 @@ export const services=[
       "en": "Custom software & automation"
     },
     "lead": {
-      "fa": "فرایندهای تکراری و پراکنده را به ابزارهای قابل استفاده تبدیل می‌کنیم؛ از فروش و مدیریت محصول تا عملیات صنعتی.",
-      "en": "Turn repetitive, fragmented processes into usable tools, from sales and product management to industrial operations."
+      "fa": "فرایند فعلی ثبت اطلاعات و گزارش‌گیری را بررسی می‌کنیم و نرم‌افزار را براساس نقش کاربران، داده‌ها و نیازهای عملیاتی طراحی می‌کنیم.",
+      "en": "We review existing data entry and reporting workflows and design software around user roles, data and operational requirements."
     },
     "value": {
-      "fa": "کاهش دوباره‌کاری، دسترسی منظم به داده و تجربه کاری متناسب با فرایند کسب‌وکار.",
-      "en": "Reduce repeated work, organize access to data and fit the experience to real business workflows."
+      "fa": "امکان ثبت متمرکز اطلاعات، جست‌وجو، گزارش‌گیری و انجام عملیات تکراری در یک نرم‌افزار متناسب با فرایند کاری.",
+      "en": "Centralized records, search, reporting and routine operations in software tailored to the workflow."
     },
     "items": {
       "fa": [
@@ -112,12 +112,12 @@ export const services=[
       "en": "Graphic design, catalogs & advertising"
     },
     "lead": {
-      "fa": "هر نقطه تماس مشتری با برند باید یک زبان بصری منسجم داشته باشد؛ از کاتالوگ چاپی تا محتوای دیجیتال.",
-      "en": "Every customer touchpoint should speak a coherent visual language, from print catalogs to digital assets."
+      "fa": "براساس تصاویر، مشخصات محصولات و هویت بصری برند، فایل‌های گرافیکی موردنیاز برای معرفی محصولات و تبلیغات را طراحی می‌کنیم.",
+      "en": "We design product presentation and advertising materials using product imagery, specifications and brand guidelines."
     },
     "value": {
-      "fa": "معرفی قابل فهم محصولات و محتوایی که تیم فروش بتواند در کانال‌های مختلف به کار بگیرد.",
-      "en": "Clear product communication and assets sales teams can use across channels."
+      "fa": "فایل‌های آماده چاپ و نسخه‌های دیجیتال متناسب با محل انتشار، ابعاد و کاربرد هر رسانه.",
+      "en": "Print-ready files and digital versions prepared for the intended medium, format and dimensions."
     },
     "items": {
       "fa": [
@@ -148,12 +148,12 @@ export const services=[
       "en": "3D modeling & visualization"
     },
     "lead": {
-      "fa": "قبل از تولید یا خرید، محصول را در فضایی واقعی و قابل تصور نشان می‌دهیم؛ با تمرکز بر نور، جنس و کاربرد.",
-      "en": "Show products in credible contexts before production or purchase, with attention to lighting, material and application."
+      "fa": "محصول و فضای موردنظر را مدل‌سازی می‌کنیم و با تنظیم متریال، نورپردازی و دوربین، تصاویر کاربرد محصول را تولید می‌کنیم.",
+      "en": "We model products and spaces and produce application images using appropriate materials, lighting and camera settings."
     },
     "value": {
-      "fa": "تصاویر قابل استفاده در کاتالوگ، سایت و تبلیغات، و کمک به درک بهتر ویژگی‌های محصول.",
-      "en": "Reusable catalog, website and campaign imagery that helps communicate product characteristics."
+      "fa": "تصاویر سه‌بعدی از کاربرد محصول برای صفحات سایت، کاتالوگ چاپی و تبلیغات، در ابعاد و فرمت موردنیاز.",
+      "en": "3D product application images for websites, printed catalogs and advertising, in the required sizes and formats."
     },
     "items": {
       "fa": [
@@ -183,12 +183,12 @@ export const services=[
       "en": "Ceramic product & surface design"
     },
     "lead": {
-      "fa": "دانش طراحی سطح را با شناخت کاربرد و محدودیت‌های تولید سرامیک ترکیب می‌کنیم؛ طرحی که هم در کاتالوگ و هم در محصول معنا داشته باشد.",
-      "en": "Combine surface design with application and ceramic production constraints, so a design works beyond the catalog."
+      "fa": "طرح سطح کاشی و سرامیک را با توجه به ابعاد، نوع لعاب، رنگ‌بندی و محدودیت‌های تولید طراحی می‌کنیم.",
+      "en": "We design ceramic and tile surfaces with attention to dimensions, glaze type, colorways and production constraints."
     },
     "value": {
-      "fa": "کالکشن منسجم‌تر و ارتباط نزدیک‌تر میان طرح، نمایش محصول و نیاز بازار.",
-      "en": "More coherent collections and a closer connection between design, product presentation and market needs."
+      "fa": "فایل‌های طراحی و فیس‌های محصول برای بررسی و نمونه‌سازی، به همراه تصاویر معرفی محصول در صورت توافق.",
+      "en": "Design files and face variations for review and sampling, with product imagery where included in scope."
     },
     "items": {
       "fa": [
@@ -213,111 +213,111 @@ export const services=[
 ];
 export const serviceCopy={
   "fa": {
-    "eyebrow": "طراحی، فناوری و رشد",
-    "headline": "از ایده تا تجربه‌ای که به کسب‌وکار شما کمک می‌کند.",
-    "intro": "وکسورا طراحی محصول، محتوای بصری و ابزارهای دیجیتال را به یک مسیر منسجم متصل می‌کند. ابتدا مسئله کسب‌وکار را می‌فهمیم، سپس راه‌حلی طراحی می‌کنیم که هم در ارائه برند و هم در کار روزمره قابل استفاده باشد.",
-    "homeTitle": "تخصص‌هایی که کنار هم ارزش می‌سازند",
-    "homeIntro": "از معرفی محصول تا توسعه ابزارهای فروش و حضور در جست‌وجو؛ به جای خدمات پراکنده، راه‌حلی هماهنگ با هدف کسب‌وکار شما.",
+    "eyebrow": "خدمات استودیو وکسورا",
+    "headline": "خدمات طراحی و توسعه وکسورا",
+    "intro": "طراحی وب‌سایت، سئو، نرم‌افزار اختصاصی، طراحی گرافیک، رندر سه‌بعدی و طراحی محصولات سرامیکی.",
+    "homeTitle": "تخصص‌های وکسورا",
+    "homeIntro": "خدمات طراحی، تولید محتوا و توسعه نرم‌افزار.",
     "all": "مشاهده همه خدمات",
     "why": "چرا وکسورا؟",
     "reasons": [
       [
-        "یکپارچگی طراحی و توسعه",
-        "تصویر محصول، هویت بصری، سایت و نرم‌افزار از یک منطق مشترک پیروی می‌کنند؛ دوباره‌کاری کمتر و ارائه منسجم‌تر."
+        "طراحی محصول و محتوای معرفی",
+        "طراحی سطح، رندر، کاتالوگ و صفحه محصول را می‌توان براساس اطلاعات و تصاویر مشترک آماده کرد."
       ],
       [
-        "شناخت محصول و صنعت",
-        "تجربه در طراحی سرامیک، کاتالوگ و ابزارهای صنعتی به ما کمک می‌کند جزئیات فنی را به تجربه‌ای قابل فهم تبدیل کنیم."
+        "تجربه در صنعت کاشی و سرامیک",
+        "نمونه‌کارهای وکسورا شامل طراحی محصولات سرامیکی، کاتالوگ و نرم‌افزارهای مدیریت طرح و سوابق تولید است."
       ],
       [
-        "تمرکز بر کاربرد و نتیجه",
-        "زیبایی را با سرعت، خوانایی، قابلیت مدیریت و نیازهای واقعی فروش و عملیات می‌سنجیم."
+        "توسعه ابزار متناسب با فرایند کاری",
+        "امکانات نرم‌افزار و سایت براساس نوع اطلاعات، کاربران و عملیات موردنیاز تعریف می‌شوند."
       ],
       [
-        "مسیر همکاری شفاف",
-        "دامنه پروژه، تحویل‌ها و مراحل بازبینی از ابتدا روشن می‌شوند و امکان توسعه بعدی در طراحی لحاظ می‌شود."
+        "تعیین محدوده و مراحل تحویل",
+        "پیش از اجرا درباره امکانات، فایل‌های تحویلی، زمان‌بندی و مراحل بازبینی توافق می‌کنیم."
       ]
     ],
-    "process": "مسیر همکاری",
+    "process": "مراحل انجام پروژه",
     "steps": [
       [
-        "شناخت و هدف‌گذاری",
-        "بررسی محصول، مخاطب، فرایند فعلی و تعیین اولویت‌ها."
+        "بررسی نیاز پروژه",
+        "نوع کسب‌وکار، محصولات، کاربران، فایل‌های موجود و نیازهای پروژه را مشخص می‌کنیم."
       ],
       [
-        "طراحی راه‌حل",
-        "تعیین ساختار، جهت بصری، قابلیت‌ها و خروجی مورد انتظار."
+        "تعیین محدوده اجرا",
+        "فهرست امکانات، سبک طراحی، فایل‌های تحویلی و زمان‌بندی پیشنهادی را تعیین می‌کنیم."
       ],
       [
-        "اجرا و بازبینی",
-        "توسعه یا تولید محتوا، بازبینی مرحله‌ای و اصلاح جزئیات."
+        "طراحی و اجرا",
+        "خروجی‌های طراحی یا نرم‌افزار را آماده می‌کنیم و طبق مراحل توافق‌شده برای بازبینی ارائه می‌دهیم."
       ],
       [
-        "تحویل و بهبود",
-        "آماده‌سازی خروجی، راه‌اندازی در صورت توافق و تعیین مسیر بهبود بعدی."
+        "تحویل و راه‌اندازی",
+        "فایل‌ها یا نسخه قابل اجرا را تحویل می‌دهیم و در صورت توافق، راه‌اندازی و پشتیبانی را انجام می‌دهیم."
       ]
     ],
     "proof": "نمونه‌کارهای مرتبط",
-    "value": "ارزش برای کسب‌وکار شما",
-    "scope": "خدمات و خروجی‌ها",
-    "cta": "درباره نیاز کسب‌وکار شما صحبت کنیم",
-    "ctaText": "برای شروع لازم نیست همه جزئیات را بدانید. هدف، مخاطب و چالش فعلی خود را بگویید تا دامنه مناسب پروژه را مشخص کنیم.",
-    "contact": "شروع گفت‌وگو",
+    "value": "خروجی و کاربرد",
+    "scope": "جزئیات خدمات و خروجی‌ها",
+    "cta": "درخواست مشاوره و برآورد پروژه",
+    "ctaText": "نوع خدمات، هدف پروژه و اطلاعات موجود را ارسال کنید تا درباره محدوده کار، زمان‌بندی و هزینه پیشنهادی گفت‌وگو کنیم.",
+    "contact": "درخواست مشاوره",
     "back": "صفحه اصلی",
     "title": "خدمات تخصصی وکسورا | طراحی، توسعه و سئو",
     "meta": "خدمات وکسورا: طراحی وب‌سایت، سئو، نرم‌افزار اختصاصی، طراحی گرافیک و کاتالوگ، رندر سه‌بعدی و طراحی محصولات سرامیکی."
   },
   "en": {
-    "eyebrow": "Design, technology & growth",
-    "headline": "From an idea to an experience that works for your business.",
-    "intro": "Vexora connects product design, visual content and digital tools into a coherent approach. We start by understanding the business problem, then design a solution useful for both brand presentation and everyday operations.",
-    "homeTitle": "Expertise that creates value together",
-    "homeIntro": "From product presentation to sales tools and search visibility: connected services shaped around your business goals.",
+    "eyebrow": "Vexora studio services",
+    "headline": "Vexora design and development services",
+    "intro": "Web design, SEO, custom software, graphic design, 3D rendering and ceramic product design.",
+    "homeTitle": "Vexora services",
+    "homeIntro": "Design, content production and software development.",
     "all": "Explore all services",
     "why": "Why Vexora?",
     "reasons": [
       [
-        "Design and development together",
-        "Product imagery, visual identity, websites and software follow a shared direction, reducing rework and improving consistency."
+        "Product design and presentation",
+        "Surface designs, renders, catalogs and product pages can be prepared from shared product information and images."
       ],
       [
-        "Product and industry understanding",
-        "Ceramic design, catalogs and industrial tools help us translate technical details into understandable experiences."
+        "Ceramic industry experience",
+        "The portfolio includes ceramic product designs, catalogs and software for design management and production records."
       ],
       [
-        "Focus on practical outcomes",
-        "We balance visual quality with speed, clarity, manageability and real sales and operational needs."
+        "Software tailored to workflows",
+        "Website and software features are defined around the required data, users and operations."
       ],
       [
-        "A clear collaboration process",
-        "Scope, deliverables and review stages are defined early, with future expansion considered in the design."
+        "Agreed scope and deliverables",
+        "Before implementation, we agree on features, deliverables, timing and review stages."
       ]
     ],
-    "process": "How we work",
+    "process": "Project stages",
     "steps": [
       [
-        "Discover and define",
-        "Understand the product, audience, current workflow and priorities."
+        "Requirements review",
+        "Identify the business, products, users, available assets and project requirements."
       ],
       [
-        "Design the solution",
-        "Define structure, visual direction, functionality and expected deliverables."
+        "Scope definition",
+        "Specify features, design direction, deliverables and the proposed schedule."
       ],
       [
-        "Build and review",
-        "Develop or produce content, review in stages and refine details."
+        "Design and implementation",
+        "Prepare design or software outputs and submit them for review at agreed stages."
       ],
       [
-        "Deliver and improve",
-        "Prepare deliverables, launch where agreed, and plan further improvements."
+        "Delivery and launch",
+        "Deliver files or working software, with launch and support where agreed."
       ]
     ],
     "proof": "Related work",
-    "value": "Value for your business",
-    "scope": "Services and deliverables",
-    "cta": "Let’s discuss what your business needs",
-    "ctaText": "You don’t need every detail to get started. Tell us your goals, audience and current challenges so we can define the right scope.",
-    "contact": "Start a conversation",
+    "value": "Deliverables and use",
+    "scope": "Service details and deliverables",
+    "cta": "Consultation and project estimate",
+    "ctaText": "Share the required services, project objectives and available information so we can discuss scope, timing and estimated costs.",
+    "contact": "Request a consultation",
     "back": "Home",
     "title": "Vexora services | Design, development & SEO",
     "meta": "Vexora services: web design, SEO, custom software, graphic and catalog design, 3D visualization and ceramic product design."
