@@ -122,6 +122,8 @@ console.log('OK warm palette and shared bilingual footer');
 
 assert.ok(brandCss.includes('--primary:#14213d')&&brandCss.includes('--accent:#aa6209')&&brandCss.includes('--paper:#ffffff'));
 
-for(const name of ['web','seo','software','visual','3d','ceramic','portal','layout','analytics','workflow']){const svg=readFileSync(path.join(root,'public/assets/services',name+'.svg'),'utf8');for(const color of svg.match(/#[0-9a-f]{6}\b/gi)||[])assert.ok(['#14213d','#e5e5e5','#ffffff','#b9c3d5','#eef1f6'].includes(color.toLowerCase()),'Unexpected illustration color '+color);}
+for(const name of ['web','seo','software','visual','3d','ceramic','portal','layout','analytics','workflow']){const svg=readFileSync(path.join(root,'public/assets/services',name+'.svg'),'utf8');for(const color of svg.match(/#[0-9a-f]{6}\b/gi)||[])assert.ok(['#14213d','#e5e5e5','#ffffff','#b9c3d5','#eef1f6','#aa6209','#ead8bd'].includes(color.toLowerCase()),'Unexpected illustration color '+color);}
 assert.ok(!brandCss.includes('#fca311'));
-console.log('OK navy monochrome illustrations and deep amber accent');
+console.log('OK balanced navy and amber illustrations');
+
+for(const name of ['web','seo','software','visual','3d','ceramic','portal','layout','analytics','workflow']){const svg=readFileSync(path.join(root,'public/assets/services',name+'.svg'),'utf8');for(const color of ['#14213d','#aa6209','#eef1f6'])assert.ok(svg.includes(color),name+' missing '+color);}
