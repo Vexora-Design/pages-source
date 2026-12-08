@@ -20,3 +20,6 @@ Contact: direct communication links; no form
 
 ## Refinement
 Use a visible expand affordance, native modal with previous/next buttons and direction-aware arrow keys, focus restoration, original-image link, scroll lock, and mobile-sized controls. Website covers retain their full frame; additional desktop and mobile screenshots are supported. Render thumbnails may be independent of full-resolution files. Avoid animation and overlay text on actual image content.
+
+## Portfolio v3
+Split commercial web concepts from software and custom tools. Project pages use a real HTML document with a direct title, concise description, full uncropped images, actual project facts, and a return path. Use noindex until reviewed original imagery is present. The homepage is prerendered at build time for crawlers and hydrated for interaction. Keep project pages usable without JavaScript. No invented outcomes, clients, screenshots or performance metrics. Gallery entries may declare a CSS aspect ratio (e.g. 4 / 5 or 16 / 9); thumbnails retain original composition.
