@@ -307,7 +307,7 @@ body{background:var(--paper)}
 .case-media.carousel-track a{display:block}
 .case-media.carousel-track img{height:auto;max-height:min(65vh,620px);min-height:0;aspect-ratio:auto;object-fit:contain}
 .case-media.carousel-track>[data-slide]{align-self:start}
-.render-carousel .render-card img{object-fit:cover}
+.render-carousel .render-card img{object-fit:contain}
 .render-carousel .render-card .image-button{aspect-ratio:3/4}
 .why-mosaic,.service-hero-mosaic{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .fancybox__container{font-family:var(--font)}
