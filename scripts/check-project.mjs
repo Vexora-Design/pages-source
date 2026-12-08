@@ -83,3 +83,7 @@ assert.ok(responsiveCss.includes('Vazirmatn Variable')&&!responsiveCss.includes(
 assert.equal(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).dependencies['@fontsource-variable/vazirmatn'],'5.2.8');
 assert.ok(app.includes('header-cta')&&responsiveCss.includes('@media(max-width:1000px)'));
 console.log('OK bundled Persian font and responsive navigation');
+
+for(const p of websites.filter(p=>p.image&&p.url)){for(const lang of ['fa','en']){assert.ok(p.card?.summary[lang]);assert.equal(p.card.tags[lang].length,4);}}
+assert.ok(app.includes('website-card')&&app.includes('website-detail-button')&&app.includes('website-live-button')&&app.includes('webProjectGrid'));
+console.log('OK dedicated website cards, bilingual summaries and service tags');
