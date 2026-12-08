@@ -70,3 +70,6 @@ Use existing portfolio photography and screenshots, a clearly conceptual SEO wor
 
 ## VEXORA color and icon system
 60/30/10 is used as a design heuristic: warm ivory #F4F1EA dominant, warm secondary surfaces #E7E1D7 and ink #202427, primary teal #0F766E for actions and interactive states, restrained copper #C47A3A for emphasis (darker #8B4B1F for text). Dark teal #183B39 anchors conversion sections. Original line SVG icons shared across React and generated HTML; six lightweight service illustrations in public/assets/services, existing portfolio imagery remains in service detail pages. The SEO illustration is conceptual, not a performance claim.
+
+## Responsive polish
+Persian uses bundled OFL Vazirmatn Variable until licensed Yekan is supplied. Compact mobile service tiles, horizontal software cards, stacked tablet service features, header contact CTAs, shorter mobile motion and simplified mobile Fancybox toolbar. Desktop portfolio remains three columns. Real-browser QA is required for final visual acceptance.
