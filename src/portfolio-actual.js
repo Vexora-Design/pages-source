@@ -69,7 +69,27 @@ export const actualWebsites = [
           "en": "Architectural application imagery focused on materials, lighting and composition."
         }
       }
-    ]
+    ],
+    "card": {
+      "summary": {
+        "fa": "وب‌سایت و کاتالوگ دیجیتال محصولات هکوان، همراه با طراحی سرامیک و رندر.",
+        "en": "Hakvan’s product website and digital catalog, alongside ceramic design and renders."
+      },
+      "tags": {
+        "fa": [
+          "طراحی وب",
+          "کاتالوگ",
+          "طراحی سرامیک",
+          "رندر سه‌بعدی"
+        ],
+        "en": [
+          "Web design",
+          "Catalog",
+          "Ceramic design",
+          "3D renders"
+        ]
+      }
+    }
   },
   {
     "id": "impiana",
@@ -139,7 +159,27 @@ export const actualWebsites = [
           "en": "Architectural application imagery focused on materials, lighting and composition."
         }
       }
-    ]
+    ],
+    "card": {
+      "summary": {
+        "fa": "طراحی وب‌سایت و ارائه یکپارچه کالکشن‌های سرامیکی ایمپیانا.",
+        "en": "Website design and cohesive presentation of Impiana’s ceramic collections."
+      },
+      "tags": {
+        "fa": [
+          "طراحی وب",
+          "کاتالوگ",
+          "طراحی سرامیک",
+          "رندر سه‌بعدی"
+        ],
+        "en": [
+          "Web design",
+          "Catalog",
+          "Ceramic design",
+          "3D renders"
+        ]
+      }
+    }
   },
   {
     "id": "rafel",
@@ -247,7 +287,27 @@ export const actualWebsites = [
           "en": "Product catalogs and advertising materials aligned with RAFEL’s visual identity."
         }
       }
-    ]
+    ],
+    "card": {
+      "summary": {
+        "fa": "کاتالوگ تعاملی محصولات، سئو، پنل نمایندگان و ابزار آنلاین چیدمان کاشی.",
+        "en": "Interactive product catalog, SEO, dealer portal and online tile layout tool."
+      },
+      "tags": {
+        "fa": [
+          "طراحی وب",
+          "سئو",
+          "پنل اختصاصی",
+          "چیدمان آنلاین"
+        ],
+        "en": [
+          "Web design",
+          "SEO",
+          "Custom portal",
+          "Online layout"
+        ]
+      }
+    }
   }
 ];
 export const actualSoftware = [
