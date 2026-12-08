@@ -8,6 +8,8 @@ const config={distance:30,duration:.64,stagger:.085,maxDelay:.34};
 export function initReveal(){
  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
  const records=new Map(),queue=new Set();
+ const compact=matchMedia('(max-width: 760px)').matches;
+ const distance=compact?18:config.distance;
  let raf=0,disposed=false;
  const nav=performance.getEntriesByType('navigation')[0];
  const restored=Boolean(location.hash)||nav?.type==='back_forward';
@@ -34,11 +36,11 @@ export function initReveal(){
    // Animate explicit opacity and translateY keyframes; the prerendered HTML remains visible without JS.
    el.style.opacity='0';el.style.transform='translateY('+config.distance+'px)';
    el.setAttribute('data-reveal-state','running');
-   const delay=revealDelay(started++,config.stagger,config.maxDelay);
+   const delay=revealDelay(started++,compact ? .045:config.stagger,compact ? .14:config.maxDelay);
    try{
     const heroImage=el.classList.contains('hero-image');
     const frames={opacity:[0,1],transform:['translateY('+config.distance+'px)','translateY(0px)'],...(heroImage?{clipPath:['inset(12% 0 0 0)','inset(0% 0 0 0)']}:{})};
-    state.animation=animate(el,frames,{duration:heroImage ? .85 : config.duration,delay,ease});
+    state.animation=animate(el,frames,{duration:compact ? .36 : heroImage ? .85 : config.duration,delay,ease});
     Promise.resolve(state.animation).then(()=>{if(!disposed){el.style.removeProperty('clip-path');el.removeAttribute('data-reveal-state');el.style.removeProperty('opacity');el.style.removeProperty('transform');}}).catch(()=>finish(el));
    }catch{finish(el);}
   }
