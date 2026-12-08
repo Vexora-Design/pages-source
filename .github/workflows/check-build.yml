@@ -15,7 +15,13 @@ jobs:
         with:
           node-version: '22'
       - name: Install official npm dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --include=optional --no-audit --no-fund
+          if ! node -e "require('rollup')"; then
+            ROLLUP_VERSION=$(node -p "require('./node_modules/rollup/package.json').version")
+            npm install --no-save --package-lock=false --include=optional --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
+          fi
+          node -e "require('rollup')"
       - name: Check files
         run: npm run check
       - name: Build to temporary sibling directory
