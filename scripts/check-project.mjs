@@ -108,3 +108,8 @@ assert.equal((projectCards.match(/className="website-image" href=\{projectUrl\(i
 for(const marker of ['data-fancybox','SpotlightCard','website-preview-control','website-image-count','images.slice'])assert.ok(!projectCards.includes(marker),'Unexpected project-card interaction: '+marker);
 assert.ok(app.includes('data-fancybox="renders"'));
 console.log('OK direct project cover navigation; dedicated galleries retained');
+
+for(const lang of ['fa','en']){assert.equal(serviceCopy[lang].reasons.length,4);assert.equal(serviceCopy[lang].steps.length,4);assert.ok(visualCopy[lang].headline&&visualCopy[lang].sub);}
+assert.ok(app.includes('وکسورا در زمینه طراحی وب‌سایت')&&!app.includes('طراحی و فناوری برای رشد برند شما'));
+assert.equal(visualCopy.fa.headline,'خدمات وکسورا');
+console.log('OK practical bilingual service and homepage copy');
