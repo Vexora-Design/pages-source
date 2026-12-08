@@ -88,3 +88,6 @@ Requested base palette: #000000, #14213D, #FCA311, #E5E5E5, #FFFFFF. White canva
 
 ## Navy illustrations and deep amber accent
 Accent: rgb(170 98 9), #AA6209. White labels on accent actions (contrast 4.71:1), white text on navy sections. All ten service/capability SVGs use navy, navy tints and neutral white/gray only. The previous palette remains in Git history.
+
+## Balanced illustration colors
+All ten SVG illustrations use navy outlines, cool gray and pale blue surfaces, warm sand (#EAD8BD) and limited deep amber (#AA6209) highlights. Color is assigned to meaningful visual elements rather than applied as a global recolor. UI palette remains unchanged.
