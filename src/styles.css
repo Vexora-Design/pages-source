@@ -50,3 +50,6 @@ html.lenis,html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .contact h2 .gradient-text{display:inline}
 .contact h2 .gradient-text__inner{display:inline}
 @media(max-width:540px){.hero-magnet{flex:1 1 150px}.contact-rays{opacity:.42}}
+
+/* Actual portfolio assets: domain links stay compact; screenshot composition is retained. */
+.project-caption .project-domain{display:inline-block;min-height:0;min-width:0;margin-block:5px;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.web-grid{align-items:start}.render-card .image-button{aspect-ratio:var(--render-ratio,3/2)}
