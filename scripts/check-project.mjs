@@ -76,7 +76,7 @@ assert.ok(app.includes('visual-service-grid')&&app.includes('why-mosaic'));
 for(const s of services){assert.ok(existsSync(path.join(root,'public/assets/services',s.id+'.svg')));assert.ok(iconMarkup(s.id).includes('<svg'));}
 assert.equal(reasonIcons.length,4);assert.equal(processIcons.length,4);
 assert.ok(app.includes('assets/services/')&&app.includes('BrandIcon'));
-const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#0f766e','--accent:#c47a3a','--paper:#f4f1ea'])assert.ok(brandCss.includes(token));
+const brandCss=readFileSync(path.join(root,'src/styles.css'),'utf8');for(const token of ['--primary:#c2410c','--accent:#f2a43a','--paper:#fff6e9'])assert.ok(brandCss.includes(token));
 for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});for(const s of services)assert.ok(html.includes('assets/services/'+s.id+'.svg'));assert.ok(html.includes('process-marker')&&html.includes('brand-icon'));}
 console.log('OK brand color tokens, six SVG illustrations and bilingual icons');
 
@@ -113,3 +113,9 @@ for(const lang of ['fa','en']){assert.equal(serviceCopy[lang].reasons.length,4);
 assert.ok(app.includes('وکسورا در زمینه طراحی وب‌سایت')&&!app.includes('طراحی و فناوری برای رشد برند شما'));
 assert.equal(visualCopy.fa.headline,'خدمات وکسورا');
 console.log('OK practical bilingual service and homepage copy');
+
+assert.ok(app.includes('<SiteFooter lang={lang}/>'));
+assert.ok(staticShell.includes('export function siteFooter'));
+for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});assert.ok(html.includes('class="site-footer"')&&html.includes('instagram.com/vexorastudio.ir/'));}
+assert.ok(brandCss.includes('--primary:#c2410c')&&!brandCss.includes('#0f766e'));
+console.log('OK warm palette and shared bilingual footer');
