@@ -1,36 +1,68 @@
-// Native scroll-snap carousel shared by React and static case-study pages.
-// No autoplay; keyboard, touch and RTL use the browser's own scrolling.
+import EmblaCarousel from 'embla-carousel';
+
+// The same Embla engine used by shadcn/ui. DOM adapter supports both React and prerendered pages.
 let active=false;
 export function initCarousels(){
  if(active)return;active=true;
- const sel='[data-carousel]';
- const trackOf=root=>root.querySelector('[data-carousel-track]');
- const slidesOf=track=>[...track.children].filter(x=>x.matches('[data-slide]'));
- function update(root){
-  const track=trackOf(root);if(!track)return;
-  const items=slidesOf(track), prev=root.querySelector('[data-carousel-prev]'),next=root.querySelector('[data-carousel-next]'),count=root.querySelector('[data-carousel-count]');
-  const rtl=getComputedStyle(track).direction==='rtl',box=track.getBoundingClientRect();
-  const first=items[0]?.getBoundingClientRect(),last=items.at(-1)?.getBoundingClientRect();
-  const atStart=!first||(rtl?first.right<=box.right+3:first.left>=box.left-3);
-  const atEnd=!last||(rtl?last.left>=box.left-3:last.right<=box.right+3);
-  if(prev)prev.disabled=atStart;if(next)next.disabled=atEnd;
-  const visible=items.map((item,i)=>({i,b:item.getBoundingClientRect()})).filter(({b})=>Math.min(b.right,box.right)-Math.max(b.left,box.left)>Math.min(b.width,box.width)*.5);
-  const label=items.length?(visible.length?(visible[0].i+1)+(visible.length>1?'–'+(visible.at(-1).i+1):''):'1')+' / '+items.length:'0 / 0';if(count&&count.textContent!==label)count.textContent=label;
-  root.dataset.carouselReady='';
+ const instances=new Map();
+ const selector='[data-carousel]';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const direction=root=>getComputedStyle(root).direction==='rtl'?'rtl':'ltr';
+ function setup(root){
+  const viewport=root.querySelector('[data-carousel-viewport]');
+  const track=root.querySelector('[data-carousel-track]');
+  if(!viewport||!track||!track.querySelector('[data-slide]'))return;
+  root.dataset.embla='';
+  const opts=()=>({align:'start',containScroll:'trimSnaps',direction:direction(root),dragFree:false,skipSnaps:false,loop:false,slidesToScroll:1,slides:'[data-slide]',duration:reduced.matches?0:25,watchSlides:false});
+  let api;
+  try{api=EmblaCarousel(viewport,opts());}catch(e){delete root.dataset.embla;console.error('Carousel initialization failed',e);return;}
+  const entry={api,track,dir:direction(root),slides:[...track.querySelectorAll(':scope > [data-slide]')]};
+  instances.set(root,entry);
+  const dots=root.querySelector('[data-carousel-dots]');
+  const prev=root.querySelector('[data-carousel-prev]'),next=root.querySelector('[data-carousel-next]'),count=root.querySelector('[data-carousel-count]');
+  function sync(){
+   const snaps=api.scrollSnapList(),selected=api.selectedScrollSnap(),total=snaps.length;
+   if(prev)prev.disabled=!api.canScrollPrev();if(next)next.disabled=!api.canScrollNext();
+   if(count){const label=total?(selected+1)+' / '+total:'0 / 0';if(count.textContent!==label)count.textContent=label;}
+   if(dots){
+    if(dots.children.length!==total){dots.replaceChildren(...snaps.map((_,i)=>{const b=document.createElement('button');b.type='button';b.dataset.carouselDot=String(i);b.className='carousel-dot';return b;}));}
+    [...dots.children].forEach((b,i)=>{const label=(entry.dir==='rtl'?'اسلاید ':'Slide ')+(i+1);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(i===selected));});
+    dots.hidden=total<2;
+   }
+   root.dataset.carouselReady='';
+  }
+  entry.sync=sync;
+  entry.refresh=(reset)=>{entry.dir=direction(root);entry.slides=[...track.querySelectorAll(':scope > [data-slide]')];api.reInit({...opts(),...(reset?{startIndex:0}:{})});sync();};
+  api.on('select',sync).on('reInit',sync);sync();
  }
- function go(root,step){
-  const track=trackOf(root);if(!track)return;
-  const slides=slidesOf(track);if(!slides.length)return;
-  const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-  const width=slides[0].getBoundingClientRect().width+gap;
-  const dir=getComputedStyle(track).direction==='rtl'?-1:1;
-  track.scrollBy({left:step*width*dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ function scan(){
+  for(const [root,entry] of instances){if(!root.isConnected||!root.querySelector('[data-slide]')){entry.api.destroy();delete root.dataset.embla;delete root.dataset.carouselReady;instances.delete(root);}}
+  document.querySelectorAll(selector).forEach(root=>{
+   const e=instances.get(root);if(!e){setup(root);return;}
+   const slides=[...e.track.querySelectorAll(':scope > [data-slide]')];
+   const changed=slides.length!==e.slides.length||slides.some((x,i)=>x!==e.slides[i]);
+   if(changed||direction(root)!==e.dir)e.refresh(changed);
+  });
  }
- function scan(){document.querySelectorAll(sel).forEach(update);}
- document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-carousel-prev],[data-carousel-next]');if(btn){const root=btn.closest(sel);if(root)go(root,btn.hasAttribute('data-carousel-next')?1:-1);}});
- document.addEventListener('scroll',e=>{if(e.target instanceof Element&&e.target.matches('[data-carousel-track]'))update(e.target.closest(sel));},true);
- document.addEventListener('keydown',e=>{const track=e.target;if(!(track instanceof Element)||!track.matches('[data-carousel-track]'))return;if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const rtl=getComputedStyle(track).direction==='rtl';go(track.closest(sel),(e.key==='ArrowRight'?1:-1)*(rtl?-1:1));});
- const observer=new MutationObserver(()=>scan());observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['dir']});
- // Avoid observing counter text mutations in a loop: update only changed counter values.
- window.addEventListener('resize',scan,{passive:true});window.addEventListener('load',scan);scan();
+ let raf=0;function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;scan();});}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-carousel-prev],[data-carousel-next],[data-carousel-dot]');
+  if(!b)return;const api=instances.get(b.closest(selector))?.api;if(!api)return;
+  if(b.hasAttribute('data-carousel-dot'))api.scrollTo(Number(b.dataset.carouselDot),reduced.matches);
+  else if(b.hasAttribute('data-carousel-next'))api.scrollNext(reduced.matches);
+  else api.scrollPrev(reduced.matches);
+ });
+ document.addEventListener('keydown',e=>{
+  const viewport=e.target;if(!(viewport instanceof Element)||!viewport.matches('[data-carousel-viewport]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  const root=viewport.closest(selector),entry=instances.get(root);if(!entry)return;
+  e.preventDefault();const api=entry.api;
+  if(e.key==='Home')api.scrollTo(0,reduced.matches);
+  else if(e.key==='End')api.scrollTo(api.scrollSnapList().length-1,reduced.matches);
+  else if((e.key==='ArrowRight')===(entry.dir==='ltr'))api.scrollNext(reduced.matches);
+  else api.scrollPrev(reduced.matches);
+ });
+ const observer=new MutationObserver(schedule);
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['dir']});
+ reduced.addEventListener('change',()=>{for(const entry of instances.values())entry.refresh(false)});
+ scan();
 }
