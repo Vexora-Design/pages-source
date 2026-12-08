@@ -17,3 +17,6 @@ Web: two-by-two large screenshot grid
 3D: category filters | image grid | native full-size viewer
 Services: three concise columns
 Contact: direct communication links; no form
+
+## Refinement
+Use a visible expand affordance, native modal with previous/next buttons and direction-aware arrow keys, focus restoration, original-image link, scroll lock, and mobile-sized controls. Website covers retain their full frame; additional desktop and mobile screenshots are supported. Render thumbnails may be independent of full-resolution files. Avoid animation and overlay text on actual image content.
