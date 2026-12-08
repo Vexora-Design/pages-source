@@ -37,3 +37,16 @@ html.lenis,html.lenis.lenis-smooth{scroll-behavior:auto!important}
 /* Fancybox: keep the library controls and gestures; only align typography. */
 .fancybox__container{font-family:var(--font);--fancybox-bg:rgba(20,23,21,.96)}
 @media(prefers-reduced-motion:reduce){.fancybox__container *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* Progressive enhancement: no hidden prerendered content before the motion module runs. */
+@media(prefers-reduced-motion:no-preference){[data-reveal-state="pending"]{opacity:0}}
+@media(prefers-reduced-motion:reduce){[data-reveal-state]{opacity:1!important;transform:none!important}.contact-rays{display:none!important}}
+.hero-magnet{max-width:100%}.hero-magnet .button{width:100%}
+.service-list > article{padding:0;border:0;min-width:0}
+.service-spotlight.spotlight-card{height:100%;padding:clamp(20px,3vw,34px);border-radius:5px;box-shadow:none;border-top:2px solid var(--ink)}
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact-rays{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.65}
+.contact-inner{position:relative}
+.contact h2 .gradient-text{display:inline}
+.contact h2 .gradient-text__inner{display:inline}
+@media(max-width:540px){.hero-magnet{flex:1 1 150px}.contact-rays{opacity:.42}}
