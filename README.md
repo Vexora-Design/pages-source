@@ -64,3 +64,6 @@ Three client websites, five software projects, five original renders; 16 supplie
 
 ## Services and case studies
 Bilingual services pages are generated at `/services/` and `/en/services/`. The service content in `src/services.js` is original, with client benefits, deliverables, relevant projects and collaboration steps. Native scroll-snap carousels share `src/carousel.js`, support RTL, touch, arrow keys and manual buttons, with no autoplay. Three columns on desktop, two on tablet and one on mobile. Case studies emphasize project highlights in separate cards. Render captions are visible only inside Fancybox.
+
+## Visual services redesign
+Use existing portfolio photography and screenshots, a clearly conceptual SEO workflow graphic, an asymmetric image-led service grid and compact why-Vexora feature. Dedicated service pages use alternating media/copy blocks, native details disclosure for full service scope, bilingual static HTML and linked projects. No new fabricated imagery or claimed metrics. Keep both services routes and the original source content.
