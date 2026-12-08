@@ -4,7 +4,7 @@ import { websites, software, projects, isIndexableProject, renders } from '../sr
 import { getProjectImages, moveGalleryIndex } from '../src/gallery.js';
 import assert from 'node:assert/strict';
 const root=path.resolve(import.meta.dirname,'..');
-const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/gallery.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
+const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/gallery.js','src/motion.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
 let pass=true;
 for(const file of files){const ok=existsSync(path.join(root,file));console.log((ok?'OK':'MISSING')+' '+file);pass&&=ok;}
 const app=readFileSync(path.join(root,'src/App.jsx'),'utf8');
@@ -23,5 +23,9 @@ assert.ok(projects.every(p=>/^[a-z0-9-]+$/.test(p.id)));
 assert.ok(software.length>=3);
 assert.equal(isIndexableProject({reviewed:true,image:null}),false);
 assert.equal(isIndexableProject({reviewed:true,image:'a.webp'}),true);
-console.log('OK gallery navigation, project IDs and image metadata');
+const motion=readFileSync(path.join(root,'src/motion.js'),'utf8');
+for(const marker of ['ScrollTrigger','new Lenis','prefers-reduced-motion','animateGallery'])assert.ok(motion.includes(marker),'Missing motion integration: '+marker);
+assert.ok(readFileSync(path.join(root,'src/styles.css'),'utf8').includes('@view-transition'));
+assert.ok(readFileSync(path.join(root,'scripts/prerender.mjs'),'utf8').includes('cssLinks+motionScripts'));
+console.log('OK gallery navigation, project IDs, image metadata and motion integration');
 process.exitCode=pass?0:1;
