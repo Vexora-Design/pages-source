@@ -11,8 +11,8 @@ export const actualWebsites = [
       "en": "Hakvan Tile homepage with product showcase and size categories"
     },
     "description": {
-      "fa": "طراحی و راه‌اندازی وب‌سایت هکوان همراه با طراحی محصولات سرامیکی، کاتالوگ‌های معرفی محصول و رندرهای کاربردی؛ با هدف ارائه منسجم محصولات در فضای دیجیتال و چاپ.",
-      "en": "Website design and launch for Hakvan, alongside ceramic product design, catalogs and application renders for a coherent digital and print presentation."
+      "fa": "طراحی و راه‌اندازی وب‌سایت هکوان، طراحی محصولات سرامیکی، تهیه کاتالوگ و تولید رندرهای سه‌بعدی کاربرد محصولات.",
+      "en": "Website design and launch for Hakvan Tile, ceramic product design, catalog production and 3D application renders."
     },
     "details": {
       "fa": [
@@ -35,8 +35,8 @@ export const actualWebsites = [
           "en": "Website design & launch"
         },
         "description": {
-          "fa": "معرفی برند، دسته‌بندی محصولات و دسترسی روشن به اطلاعات و کاتالوگ‌ها.",
-          "en": "Brand presentation, product organization and clear access to information and catalogs."
+          "fa": "طراحی صفحه اصلی، دسته‌بندی براساس ابعاد و صفحات نمایش محصولات و کاتالوگ.",
+          "en": "Homepage, size-based product categories, product display pages and catalog."
         }
       },
       {
@@ -45,8 +45,8 @@ export const actualWebsites = [
           "en": "Ceramic product design"
         },
         "description": {
-          "fa": "طراحی سطوح، طرح‌ها و تکسچرهای سرامیکی متناسب با مجموعه محصولات.",
-          "en": "Ceramic surfaces, patterns and textures aligned with the product collection."
+          "fa": "طراحی طرح‌ها و تکسچرهای محصولات کاشی و سرامیک.",
+          "en": "Design of tile and ceramic product patterns and textures."
         }
       },
       {
@@ -55,8 +55,8 @@ export const actualWebsites = [
           "en": "Catalog design"
         },
         "description": {
-          "fa": "صفحه‌آرایی و ارائه منسجم تصاویر و مشخصات محصولات برای معرفی و فروش.",
-          "en": "Structured presentation of imagery and product specifications for sales and promotion."
+          "fa": "صفحه‌آرایی کاتالوگ با تصاویر و مشخصات محصولات.",
+          "en": "Catalog layout using product imagery and specifications."
         }
       },
       {
@@ -65,8 +65,8 @@ export const actualWebsites = [
           "en": "3D visualization"
         },
         "description": {
-          "fa": "نمایش کاربرد محصولات در فضاهای معماری با تمرکز بر متریال، نور و ترکیب‌بندی.",
-          "en": "Architectural application imagery focused on materials, lighting and composition."
+          "fa": "تولید رندرهای معماری برای نمایش کاربرد محصولات در فضا.",
+          "en": "Architectural renders showing products in context."
         }
       }
     ],
@@ -101,8 +101,8 @@ export const actualWebsites = [
       "en": "Impiana Tile homepage with ceramic brand presentation"
     },
     "description": {
-      "fa": "طراحی و راه‌اندازی وب‌سایت ایمپیانا همراه با طراحی محصولات سرامیکی، کاتالوگ‌های معرفی محصول و رندرهای کاربردی؛ با هدف ارائه منسجم محصولات در فضای دیجیتال و چاپ.",
-      "en": "Website design and launch for Impiana, alongside ceramic product design, catalogs and application renders for a coherent digital and print presentation."
+      "fa": "طراحی و راه‌اندازی وب‌سایت ایمپیانا، طراحی محصولات سرامیکی، تهیه کاتالوگ و تولید رندرهای سه‌بعدی کاربرد محصولات.",
+      "en": "Website design and launch for Impiana Tile, ceramic product design, catalog production and 3D application renders."
     },
     "details": {
       "fa": [
@@ -125,8 +125,8 @@ export const actualWebsites = [
           "en": "Website design & launch"
         },
         "description": {
-          "fa": "معرفی برند، دسته‌بندی محصولات و دسترسی روشن به اطلاعات و کاتالوگ‌ها.",
-          "en": "Brand presentation, product organization and clear access to information and catalogs."
+          "fa": "طراحی وب‌سایت معرفی برند، نمایش محصولات و دسترسی به کاتالوگ و اطلاعات تماس.",
+          "en": "Brand website with product presentation, catalog and contact information."
         }
       },
       {
@@ -135,8 +135,8 @@ export const actualWebsites = [
           "en": "Ceramic product design"
         },
         "description": {
-          "fa": "طراحی سطوح، طرح‌ها و تکسچرهای سرامیکی متناسب با مجموعه محصولات.",
-          "en": "Ceramic surfaces, patterns and textures aligned with the product collection."
+          "fa": "طراحی طرح‌ها و تکسچرهای محصولات کاشی و سرامیک.",
+          "en": "Design of tile and ceramic product patterns and textures."
         }
       },
       {
@@ -145,8 +145,8 @@ export const actualWebsites = [
           "en": "Catalog design"
         },
         "description": {
-          "fa": "صفحه‌آرایی و ارائه منسجم تصاویر و مشخصات محصولات برای معرفی و فروش.",
-          "en": "Structured presentation of imagery and product specifications for sales and promotion."
+          "fa": "صفحه‌آرایی کاتالوگ با تصاویر و مشخصات محصولات.",
+          "en": "Catalog layout using product imagery and specifications."
         }
       },
       {
@@ -155,8 +155,8 @@ export const actualWebsites = [
           "en": "3D visualization"
         },
         "description": {
-          "fa": "نمایش کاربرد محصولات در فضاهای معماری با تمرکز بر متریال، نور و ترکیب‌بندی.",
-          "en": "Architectural application imagery focused on materials, lighting and composition."
+          "fa": "تولید رندرهای معماری برای نمایش کاربرد محصولات در فضا.",
+          "en": "Architectural renders showing products in context."
         }
       }
     ],
@@ -191,8 +191,8 @@ export const actualWebsites = [
       "en": "RAFEL homepage with dark brand identity and product render gallery"
     },
     "description": {
-      "fa": "همکاری یکپارچه در طراحی محصولات سرامیکی، هویت بصری تبلیغات و توسعه زیرساخت دیجیتال رافل؛ از طراحی کاشی و رندر تا کاتالوگ، وب‌سایت، سئو و ابزارهای آنلاین فروش.",
-      "en": "Integrated creative and digital work for RAFEL, from ceramic surface design and renders to catalogs, advertising, website, SEO and online sales tools."
+      "fa": "خدمات انجام‌شده برای رافل شامل طراحی و توسعه وب‌سایت و کاتالوگ محصولات، سئو، پنل مشتریان و نمایندگان، نرم‌افزار آنلاین چیدمان کاشی، طراحی محصولات سرامیکی، رندر، کاتالوگ و اقلام تبلیغاتی است.",
+      "en": "Work for RAFEL includes website and product catalog development, SEO, customer and dealer portals, online tile layout software, ceramic product design, renders, catalogs and advertising materials."
     },
     "details": {
       "fa": [
@@ -233,18 +233,18 @@ export const actualWebsites = [
           "en": "Website design & development"
         },
         "description": {
-          "fa": "معرفی برند و کاتالوگ جست‌وجوپذیر با فیلترهای تخصصی، صفحات محصول، گالری رندر و تکسچر.",
-          "en": "Brand presentation and searchable catalog with technical filters, product pages, render and texture galleries."
+          "fa": "وب‌سایت شامل کاتالوگ قابل جست‌وجو، فیلترهای مشخصات فنی، صفحات محصول، گالری رندر و تکسچر است.",
+          "en": "The website includes a searchable catalog, technical filters, product pages, render and texture galleries."
         }
       },
       {
         "title": {
-          "fa": "سئو و دیده‌شدن در جست‌وجو",
+          "fa": "سئو و بهینه‌سازی سایت",
           "en": "Search engine optimization"
         },
         "description": {
-          "fa": "بهینه‌سازی ساختار صفحات، محتوای محصول و مسیرهای دسترسی برای افزایش قابلیت کشف در موتورهای جست‌وجو.",
-          "en": "Page structure, product content and navigation optimization to improve search discoverability."
+          "fa": "بررسی و بهینه‌سازی ساختار صفحات، محتوای محصولات و لینک‌های داخلی سایت برای موتورهای جست‌وجو.",
+          "en": "Review and optimization of page structure, product content and internal links for search engines."
         }
       },
       {
@@ -253,8 +253,8 @@ export const actualWebsites = [
           "en": "Customer & dealer portals"
         },
         "description": {
-          "fa": "طراحی و توسعه پنل‌های اختصاصی برای ارتباط دیجیتال مشتریان و شبکه نمایندگی با برند.",
-          "en": "Dedicated digital portals connecting customers and dealer networks with the brand."
+          "fa": "طراحی و توسعه پنل‌های اختصاصی مشتریان و نمایندگان در کنار وب‌سایت رافل.",
+          "en": "Design and development of dedicated customer and dealer portals alongside the RAFEL website."
         }
       },
       {
@@ -273,8 +273,8 @@ export const actualWebsites = [
           "en": "Ceramic product design"
         },
         "description": {
-          "fa": "طراحی طرح و تکسچر محصولات و ارائه تصویری کاربرد آن‌ها در فضاهای مختلف.",
-          "en": "Ceramic surface and texture design with visual presentation across application contexts."
+          "fa": "طراحی طرح و تکسچر محصولات سرامیکی و تهیه رندر کاربرد آن‌ها در فضاهای مختلف.",
+          "en": "Ceramic pattern and texture design, with application renders in different settings."
         }
       },
       {
@@ -283,8 +283,8 @@ export const actualWebsites = [
           "en": "Catalogs & advertising"
         },
         "description": {
-          "fa": "طراحی کاتالوگ‌های محصول و اقلام تبلیغاتی هماهنگ با هویت بصری رافل.",
-          "en": "Product catalogs and advertising materials aligned with RAFEL’s visual identity."
+          "fa": "طراحی و صفحه‌آرایی کاتالوگ محصولات و طراحی اقلام تبلیغاتی رافل.",
+          "en": "Design and layout of product catalogs and RAFEL advertising materials."
         }
       }
     ],
