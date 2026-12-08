@@ -346,7 +346,23 @@ export const actualSoftware = [
           "en": "Invoice preview and print/settlement tools; private information redacted"
         }
       }
-    ]
+    ],
+    "card": {
+      "tags": {
+        "fa": [
+          "حسابداری",
+          "فروش",
+          "انبار",
+          "فاکتور"
+        ],
+        "en": [
+          "Accounting",
+          "Sales",
+          "Inventory",
+          "Invoices"
+        ]
+      }
+    }
   },
   {
     "id": "ceramiq-profiler",
@@ -374,6 +390,22 @@ export const actualSoftware = [
         "Production history, samples and color usage",
         "Project management and table export"
       ]
+    },
+    "card": {
+      "tags": {
+        "fa": [
+          "کاتالوگ محصول",
+          "سوابق تولید",
+          "مصرف رنگ",
+          "مدیریت طرح"
+        ],
+        "en": [
+          "Product catalog",
+          "Production history",
+          "Ink usage",
+          "Design management"
+        ]
+      }
     }
   },
   {
@@ -402,6 +434,22 @@ export const actualSoftware = [
         "Location, form and document management",
         "Status and maintenance indicators"
       ]
+    },
+    "card": {
+      "tags": {
+        "fa": [
+          "مدیریت تجهیزات",
+          "تعمیرات",
+          "اسناد",
+          "داشبورد"
+        ],
+        "en": [
+          "Asset management",
+          "Repairs",
+          "Documents",
+          "Dashboard"
+        ]
+      }
     }
   },
   {
@@ -428,6 +476,22 @@ export const actualSoftware = [
         "Stock organized into four grade columns",
         "Structured visual catalog output"
       ]
+    },
+    "card": {
+      "tags": {
+        "fa": [
+          "موجودی",
+          "کاتالوگ",
+          "درجه‌بندی",
+          "خروجی تصویری"
+        ],
+        "en": [
+          "Inventory",
+          "Catalog",
+          "Grades",
+          "Visual export"
+        ]
+      }
     }
   },
   {
@@ -456,6 +520,22 @@ export const actualSoftware = [
         "Product comparisons and sales patterns",
         "Customer analysis and sales forecasting"
       ]
+    },
+    "card": {
+      "tags": {
+        "fa": [
+          "کاردکس",
+          "تحلیل داده",
+          "فروش",
+          "پیش‌بینی"
+        ],
+        "en": [
+          "Stock card",
+          "Analytics",
+          "Sales",
+          "Forecasting"
+        ]
+      }
     }
   }
 ];
