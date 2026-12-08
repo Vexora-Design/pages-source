@@ -29,4 +29,7 @@ console.log(`[VEXORA] Building to: ${outDir}`);
 const result=spawnSync(process.execPath,[vite,'build'],{cwd:root,env:{...process.env,VEXORA_OUTPUT_DIR:outDir},stdio:'inherit'});
 if(result.error) throw result.error;
 if(result.status!==0) process.exit(result.status||1);
+const prerender=spawnSync(process.execPath,[path.join(root,'scripts/prerender.mjs'),outDir],{cwd:root,env:process.env,stdio:'inherit'});
+if(prerender.error)throw prerender.error;
+if(prerender.status!==0)process.exit(prerender.status||1);
 console.log(`[VEXORA] Build complete: ${outDir}`);
