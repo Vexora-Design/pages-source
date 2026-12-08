@@ -35,7 +35,7 @@ try {
   const approved=isIndexableProject(p);
   const dir=path.join(out,lang==='en'?'en':'','projects',p.id);
   const section=p.kind==='software'?'software':'websites';
-  const type=localized(lang,p.kind==='software'?'پروژه نرم‌افزاری':'طرح مفهومی وب‌سایت',p.kind==='software'?'Software project':'Website design concept');
+  const type=localized(lang,p.kind==='software'?'پروژه نرم‌افزاری':p.url?'وب‌سایت تجاری':'طرح مفهومی وب‌سایت',p.kind==='software'?'Software project':p.url?'Commercial website':'Website design concept');
   const media=images.length?'<div class="case-media">'+images.map((im,i)=>'<figure><a href="'+esc(base+im.image)+'" data-fancybox="case-'+esc(p.id)+'" data-caption="'+esc(im.alt[lang])+'" data-thumb-src="'+esc(base+im.image)+'"><img src="'+esc(base+im.image)+'" alt="'+esc(im.alt[lang])+'" loading="'+(i===0?'eager':'lazy')+'"></a><figcaption>'+esc(im.alt[lang])+'</figcaption></figure>').join('')+'</div>':'<div class="case-empty">'+localized(lang,'تصاویر واقعی پروژه پس از آماده‌سازی اضافه می‌شوند.','Project screenshots will be added when ready.')+'</div>';
   const details=p.details?.[lang]?.length?'<section class="case-detail"><h2>'+localized(lang,'حوزه‌های عملکرد','Areas of functionality')+'</h2><ul>'+p.details[lang].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'';
   const links=p.url&&/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" rel="noopener noreferrer">'+localized(lang,'مشاهده سایت','Visit website')+'</a>':'';
