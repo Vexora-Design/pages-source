@@ -11,8 +11,8 @@ export const serviceVisuals={
       "en": "Web & UX"
     },
     "short": {
-      "fa": "محصول شما، یک تجربه دیجیتال حرفه‌ای.",
-      "en": "Turn your product into a professional digital experience."
+      "fa": "طراحی سایت شرکتی، فروشگاه و کاتالوگ آنلاین.",
+      "en": "Corporate websites, online stores and product catalogs."
     }
   },
   "seo": {
@@ -22,12 +22,12 @@ export const serviceVisuals={
       "en": "Illustration of the SEO workflow"
     },
     "tag": {
-      "fa": "جست‌وجو و رشد",
-      "en": "Search & growth"
+      "fa": "سئو و تحلیل جست‌وجو",
+      "en": "SEO & search analysis"
     },
     "short": {
-      "fa": "درست دیده شوید؛ توسط مخاطب درست.",
-      "en": "Be discovered by the right audience."
+      "fa": "بررسی ایندکس، ساختار صفحات و عملکرد سایت در گوگل.",
+      "en": "Indexing, page structure and Google search performance."
     }
   },
   "software": {
@@ -41,8 +41,8 @@ export const serviceVisuals={
       "en": "Custom software"
     },
     "short": {
-      "fa": "فرایندهای پیچیده، ابزارهای ساده.",
-      "en": "Complex workflows, simpler tools."
+      "fa": "توسعه پنل، داشبورد و ابزارهای مدیریت اطلاعات.",
+      "en": "Development of portals, dashboards and data management tools."
     }
   },
   "visual": {
@@ -56,8 +56,8 @@ export const serviceVisuals={
       "en": "Graphics & advertising"
     },
     "short": {
-      "fa": "یک زبان بصری، در تمام رسانه‌ها.",
-      "en": "One visual language across channels."
+      "fa": "طراحی کاتالوگ، بروشور و اقلام تبلیغاتی چاپی و دیجیتال.",
+      "en": "Catalogs, brochures and print and digital advertising materials."
     }
   },
   "3d": {
@@ -71,8 +71,8 @@ export const serviceVisuals={
       "en": "3D visualization"
     },
     "short": {
-      "fa": "محصول را پیش از خرید، در فضا ببینید.",
-      "en": "See the product in context before purchase."
+      "fa": "مدل‌سازی محصول و رندر فضاهای داخلی، خارجی و تجاری.",
+      "en": "Product modeling and interior, exterior and commercial renders."
     }
   },
   "ceramic": {
@@ -86,22 +86,22 @@ export const serviceVisuals={
       "en": "Surface design"
     },
     "short": {
-      "fa": "از تکسچر تا کالکشن قابل تولید.",
-      "en": "From texture to a production-minded collection."
+      "fa": "طراحی تکسچر کاشی و سرامیک، رنگ‌بندی و فیس‌های محصول.",
+      "en": "Tile textures, colorways and face variations."
     }
   }
 };
 export const visualCopy={
   "fa": {
-    "headline": "ایده، طراحی، اجرا.",
-    "sub": "از اولین طرح محصول تا تجربه دیجیتال مشتری؛ یک مسیر هماهنگ.",
-    "whyTitle": "یک استودیو. چند تخصص. یک مسیر.",
-    "whyIntro": "طراحی محصول، محتوا و فناوری را کنار هم قرار می‌دهیم تا برند شما یکپارچه دیده شود.",
+    "headline": "خدمات وکسورا",
+    "sub": "طراحی وب‌سایت، سئو، نرم‌افزار اختصاصی، گرافیک، رندر سه‌بعدی و طراحی سرامیک.",
+    "whyTitle": "تجربه و زمینه‌های همکاری",
+    "whyIntro": "در پروژه‌های رافل، هکوان و ایمپیانا، طراحی محصولات، کاتالوگ، رندر و وب‌سایت را انجام داده‌ایم. نمونه نرم‌افزارهای اختصاصی ما نیز شامل ابزارهای حسابداری، انبار و مدیریت تولید است.",
     "reasons": [
-      "طراحی و توسعه یکپارچه",
-      "شناخت محصول و صنعت",
-      "تمرکز بر کاربرد",
-      "همکاری شفاف"
+      "طراحی محصول و محتوای معرفی",
+      "تجربه در صنعت کاشی و سرامیک",
+      "توسعه ابزار متناسب با فرایند کاری",
+      "تعیین محدوده و مراحل تحویل"
     ],
     "more": "جزئیات خدمات",
     "work": "نمونه‌کار",
@@ -111,19 +111,19 @@ export const visualCopy={
       "پایش و بهبود"
     ],
     "seoLabel": "مسیر بهینه‌سازی",
-    "processIntro": "از شناخت مسئله تا تحویل راه‌حل.",
-    "cta": "برای پروژه بعدی آماده‌ایم."
+    "processIntro": "محدوده خدمات، زمان‌بندی و فایل‌های تحویلی پیش از اجرا مشخص می‌شوند.",
+    "cta": "درخواست مشاوره و برآورد پروژه"
   },
   "en": {
-    "headline": "Ideas. Design. Execution.",
-    "sub": "From the first product concept to the customer’s digital experience, one connected approach.",
-    "whyTitle": "One studio. Multiple disciplines. One direction.",
-    "whyIntro": "We connect product design, content and technology so your brand presents a coherent experience.",
+    "headline": "Vexora services",
+    "sub": "Web design, SEO, custom software, graphics, 3D rendering and ceramic design.",
+    "whyTitle": "Experience and scope of work",
+    "whyIntro": "Our RAFEL, Hakvan and Impiana projects cover product design, catalogs, renders and websites. Our software portfolio includes accounting, inventory and production management tools.",
     "reasons": [
-      "Integrated design & development",
-      "Product & industry insight",
-      "Practical outcomes",
-      "Clear collaboration"
+      "Product design and presentation",
+      "Ceramic industry experience",
+      "Software tailored to workflows",
+      "Agreed scope and deliverables"
     ],
     "more": "Service details",
     "work": "Selected work",
@@ -133,7 +133,7 @@ export const visualCopy={
       "Measure & improve"
     ],
     "seoLabel": "Optimization workflow",
-    "processIntro": "From understanding the problem to delivering the solution.",
-    "cta": "Ready for your next project."
+    "processIntro": "Scope, schedule and deliverables are defined before implementation.",
+    "cta": "Consultation and project estimate"
   }
 };
