@@ -73,3 +73,6 @@ Use existing portfolio photography and screenshots, a clearly conceptual SEO wor
 
 ## Responsive polish
 Persian uses bundled OFL Vazirmatn Variable until licensed Yekan is supplied. Compact mobile service tiles, horizontal software cards, stacked tablet service features, header contact CTAs, shorter mobile motion and simplified mobile Fancybox toolbar. Desktop portfolio remains three columns. Real-browser QA is required for final visual acceptance.
+
+## Embla portfolio carousel
+Embla 8.6.0 (the engine used by shadcn/ui) controls all render and case-study carousels through a shared DOM adapter, preserving static HTML. Supports RTL, swipe, mouse drag, snap navigation, pagination and reduced motion. Software cards share the website card visual system with scope tags and one project CTA. Native scrolling is a fallback only before initialization.
