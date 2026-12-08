@@ -1,7 +1,7 @@
 import { animate } from 'motion/mini';
 import { orderRevealItems, revealDelay } from './reveal-order.js';
 
-const selector='.hero-copy > *, .hero-image, .section-heading > *, .web-card, .filters, .render-card, .service-list > article, .contact-inner > div > *, .contact-inner address > a, .case-intro > *, .case-media > figure, .case-empty, .case-detail, .case-links, .footer > *';
+const selector='.hero-copy > *, .hero-image, .section-heading > *, .web-card, .filters, .render-card, .service-list > article, .contact-inner > div > *, .contact-inner address > a, .case-intro > *, .case-carousel, .case-empty, .case-detail > h2, .case-highlight, .services-hero > *, .services-jump, .service-detail > *, .why-home > h2, .why-grid > article, .service-process > h2, .process-grid > article, .services-final > *, .service-cta, .case-links, .footer > *';
 const ease=[.22,1,.36,1];
 const config={distance:30,duration:.64,stagger:.085,maxDelay:.34};
 
