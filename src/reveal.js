@@ -1,7 +1,7 @@
 import { animate } from 'motion/mini';
 import { orderRevealItems, revealDelay } from './reveal-order.js';
 
-const selector='.hero-copy > *, .hero-image, .section-heading > *, .web-card, .filters, .render-carousel, .service-list > article, .visual-service-tile, .visual-why-copy > h2, .visual-why-copy > p, .why-tags, .why-accordion, .why-mosaic, .services-hero-copy > *, .service-feature > *, .contact-inner > div > *, .contact-inner address > a, .case-intro > *, .case-carousel, .case-empty, .case-detail > h2, .case-highlight, .services-hero:not(.visual-services-hero) > *, .service-hero-mosaic, .services-jump, .service-detail > *, .why-home > h2, .why-grid > article, .service-process > h2, .process-grid > article, .services-final > *, .service-cta, .case-links, .footer > *';
+const selector='.hero-copy > *, .hero-image, .section-heading > *, .web-card, .filters, .render-carousel, .service-list > article, .visual-service-tile, .visual-why-copy > h2, .visual-why-copy > p, .why-tags, .why-accordion, .why-mosaic, .services-hero-copy > *, .service-feature > *, .contact-inner > div > *, .contact-inner address > a, .case-intro > *, .project-hero-image, .case-contact > *, .contact-panel > *, .case-carousel, .case-empty, .case-detail > h2, .case-highlight, .services-hero:not(.visual-services-hero) > *, .service-hero-mosaic, .services-jump, .service-detail > *, .why-home > h2, .why-grid > article, .service-process > h2, .process-grid > article, .services-final > *, .service-cta, .case-links, .footer > *';
 const ease=[.22,1,.36,1];
 const config={distance:30,duration:.64,stagger:.085,maxDelay:.34};
 
