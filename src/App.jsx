@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, ArrowUpLeft, Menu, X, ImageIcon, Maximize2, Ex
 import { websites, software, renders } from './portfolio.js';
 import { services, serviceCopy } from './services.js';
 import { serviceVisuals, visualCopy } from './service-visuals.js';
-import { footerContent } from './footer-content.js';
+import { footerContent, footerIconMarkup } from './footer-content.js';
 import { iconMarkup, reasonIcons } from './brand-icons.js';
 import SpotlightCard from './components/reactbits/SpotlightCard.jsx';
 import Magnet from './components/reactbits/Magnet.jsx';
@@ -20,7 +20,7 @@ const copy = {
 function BrandIcon({name}){return <span className="icon-chip" aria-hidden="true" dangerouslySetInnerHTML={{__html:iconMarkup(name)}}/>}
 function initialLanguage(){return 'fa'}
 function Brand(){return <a className="brand" href="#home" aria-label="VEXORA"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4.5 8h10l6.4 14.6L28 8h9.5L24 35h-6.2L4.5 8Z" fill="currentColor"/></svg><span>VEXORA<span className="brand-dot">.</span></span></a>}
-function SiteFooter({lang}){const c=footerContent(lang,base);return <footer className="site-footer"><div className="wrap footer-grid"><div className="footer-brand"><Brand/><p>{c.description}</p></div>{c.groups.map((group,i)=><div className="footer-column" key={i}><h2>{i===0?c.work:c.services}</h2><ul>{group.map(item=><li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul></div>)}<div className="footer-column footer-channels"><h2>{c.contact}</h2><ul>{c.channels.map(item=><li key={item.href}><a href={item.href} target={item.href.startsWith('https:')?'_blank':undefined} rel={item.href.startsWith('https:')?'noopener noreferrer':undefined}><span>{item.label}</span><b dir="ltr">{item.value}</b></a></li>)}</ul></div></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} VEXORA Design</span><a href="#home">{c.top} ↑</a></div></footer>}
+function SiteFooter({lang}){const c=footerContent(lang,base);return <footer className="site-footer"><div className="wrap footer-grid"><div className="footer-brand"><Brand/><p>{c.description}</p></div>{c.groups.map((group,i)=><div className="footer-column" key={i}><h2>{i===0?c.work:c.services}</h2><ul>{group.map(item=><li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul></div>)}<div className="footer-column footer-channels"><h2>{c.contact}</h2><ul>{c.channels.map(item=><li key={item.href}><a href={item.href} target={item.href.startsWith('https:')?'_blank':undefined} rel={item.href.startsWith('https:')?'noopener noreferrer':undefined}><span className="footer-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:footerIconMarkup(item.icon)}}/><span className="footer-contact-text"><span className="footer-contact-label">{item.label}</span><bdi className="footer-contact-value" dir="ltr">{item.value}</bdi></span></a></li>)}</ul></div></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} VEXORA Design</span><a href="#home">{c.top} ↑</a></div></footer>}
 function App(){
  const [lang,setLang]=useState(initialLanguage),[menu,setMenu]=useState(false);
  useEffect(()=>{import('./carousel.js').then(m=>m.initCarousels()).catch(()=>{})},[]);
