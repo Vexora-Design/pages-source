@@ -9,9 +9,8 @@ if(root){
  else createRoot(root).render(tree);
 }else{
  import('./motion.js').then(m=>m.initMotion()).catch(()=>{});
+ import('./carousel.js').then(m=>m.initCarousels()).catch(()=>{});
 }
 
 // Delegated binding also covers dynamically filtered galleries and static case studies.
 import('./fancybox.js').then(m=>m.initFancybox()).catch(()=>{});
-
-import('./carousel.js').then(m=>m.initCarousels()).catch(()=>{});
