@@ -1,5 +1,7 @@
 // Set image to a path relative to public/ once a real screenshot is supplied.
 // No unverified external URLs, client claims or fabricated website screenshots.
+// Optional images: [{image:'assets/websites/example-mobile.webp',alt:{fa:'...',en:'...'}}].
+// Optional render thumbnail: smaller preview; image always points at the full original.
 export const websites = [
  {id:'bismark',name:'Bismark Drinks',color:'#d8e1df',image:null,url:null,description:{fa:'طرح معرفی برند نوشیدنی',en:'Beverage brand showcase concept'},alt:{fa:'نمای وب‌سایت نوشیدنی بیسمارک',en:'Bismark Drinks website screenshot'}},
  {id:'nutora',name:'Nutora',color:'#e4dfd4',image:null,url:null,description:{fa:'طرح معرفی محصولات آجیل',en:'Nut and snack product showcase concept'},alt:{fa:'نمای وب‌سایت نوتورا',en:'Nutora website screenshot'}},
