@@ -499,3 +499,8 @@ body{background:var(--paper)}
 .tile-visual .icon-chip,.tile-ceramic .icon-chip,.feature-visual .icon-chip,.feature-ceramic .icon-chip{color:var(--primary);background:var(--accent-tint)}
 .site-footer .footer-column a:hover,.site-footer .footer-bottom a:hover{color:var(--accent)}
 .case-contact{background:var(--secondary-surface)}
+
+/* Ensure amber actions retain dark labels in all page shells. */
+.case-nav .header-cta,.static-header .header-cta,.site-header .header-cta{color:var(--ink)}
+.case-nav .header-cta:hover,.static-header .header-cta:hover,.site-header .header-cta:hover{color:var(--ink)}
+.visual-service-tile .tile-number,.highlight-marker .service-index,.visual-process .step-number{color:var(--primary)}
