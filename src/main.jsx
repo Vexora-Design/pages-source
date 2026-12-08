@@ -4,5 +4,9 @@ import App from './App.jsx';
 import './styles.css';
 const root = document.getElementById('root');
 const tree = <React.StrictMode><App /></React.StrictMode>;
-if(root.hasChildNodes()) hydrateRoot(root,tree);
-else createRoot(root).render(tree);
+if(root){
+ if(root.hasChildNodes()) hydrateRoot(root,tree);
+ else createRoot(root).render(tree);
+}else{
+ import('./motion.js').then(m=>m.initMotion()).catch(()=>{});
+}
