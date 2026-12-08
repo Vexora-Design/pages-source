@@ -13,3 +13,5 @@ if(root){
 
 // Delegated binding also covers dynamically filtered galleries and static case studies.
 import('./fancybox.js').then(m=>m.initFancybox()).catch(()=>{});
+
+import('./carousel.js').then(m=>m.initCarousels()).catch(()=>{});
