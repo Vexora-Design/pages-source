@@ -1,11 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { websites, software, projects, isIndexableProject, renders } from '../src/portfolio.js';
+import {services,serviceCopy} from '../src/services.js';
+import {renderServicesPage} from './services-page.mjs';
 import { getProjectImages, moveGalleryIndex } from '../src/gallery.js';
 import assert from 'node:assert/strict';
 import {orderRevealItems,revealDelay} from '../src/reveal-order.js';
 const root=path.resolve(import.meta.dirname,'..');
-const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/portfolio-actual.js','src/gallery.js','src/motion.js','src/reveal.js','src/reveal-order.js','src/components/reactbits/SpotlightCard.jsx','src/components/reactbits/Magnet.jsx','src/components/reactbits/GradientText.jsx','src/components/reactbits/SideRays.jsx','src/fancybox.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
+const files=['src/App.jsx','src/styles.css','src/main.jsx','src/portfolio.js','src/portfolio-actual.js','src/services.js','src/carousel.js','scripts/services-page.mjs','src/gallery.js','src/motion.js','src/reveal.js','src/reveal-order.js','src/components/reactbits/SpotlightCard.jsx','src/components/reactbits/Magnet.jsx','src/components/reactbits/GradientText.jsx','src/components/reactbits/SideRays.jsx','src/fancybox.js','src/entry-server.jsx','scripts/prerender.mjs','public/assets/hero-ceramics.webp','scripts/build.mjs','vexora.config.json',...projects.flatMap(getProjectImages).map(x=>'public/'+x.image),...renders.flatMap(x=>[x.image,x.thumbnail].filter(Boolean).map(y=>'public/'+y))];
 let pass=true;
 for(const file of files){const ok=existsSync(path.join(root,file));console.log((ok?'OK':'MISSING')+' '+file);pass&&=ok;}
 const app=readFileSync(path.join(root,'src/App.jsx'),'utf8');
@@ -47,3 +49,17 @@ assert.equal(websites.filter(p=>p.image).length,3);
 assert.equal(software.filter(p=>p.image).length,5);
 assert.equal(renders.length,5);
 assert.equal(projects.flatMap(getProjectImages).length+renders.length,16);
+
+assert.ok(app.includes('data-carousel-track')&&app.includes('servicesUrl'));
+assert.ok(readFileSync(path.join(root,'src/carousel.js'),'utf8').includes('scrollBy'));
+assert.ok(readFileSync(path.join(root,'src/styles.css'),'utf8').includes('scroll-snap-type:x mandatory'));
+
+assert.equal(services.length,6);
+for(const lang of ['fa','en']){
+ const page=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});
+ for(const s of services){assert.ok(s.title[lang]&&s.lead[lang]&&s.value[lang]&&s.items[lang].length>=4);assert.ok(page.includes('id="'+s.id+'"'));}
+ assert.ok(page.includes(serviceCopy[lang].headline));assert.ok(page.includes('application/ld+json'));assert.ok(page.includes('projects/rafel/'));
+}
+assert.equal(websites.find(p=>p.id==='rafel').highlights.length,6);
+for(const id of ['hakvan','impiana'])assert.equal(websites.find(p=>p.id===id).highlights.length,4);
+console.log('OK bilingual service content, related links and expanded project highlights');

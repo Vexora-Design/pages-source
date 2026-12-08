@@ -61,3 +61,6 @@ The previous weak ScrollTrigger reveal is replaced by the Motion package's DOM a
 
 ## Actual portfolio content (December 2026)
 Three client websites, five software projects, five original renders; 16 supplied images plus 5 render thumbnails. Actual project entries are in src/portfolio-actual.js. Pending concepts remain in the data but are omitted from the homepage. Upload the prepared image bundle into public/assets/portfolio/ before merging this branch. Sensitive financial and industrial fields in screenshot copies have been redacted; review them before public deployment. Website pages are indexable; software pages remain noindex pending review. Run npm run check and npm run build after adding the assets.
+
+## Services and case studies
+Bilingual services pages are generated at `/services/` and `/en/services/`. The service content in `src/services.js` is original, with client benefits, deliverables, relevant projects and collaboration steps. Native scroll-snap carousels share `src/carousel.js`, support RTL, touch, arrow keys and manual buttons, with no autoplay. Three columns on desktop, two on tablet and one on mobile. Case studies emphasize project highlights in separate cards. Render captions are visible only inside Fancybox.
