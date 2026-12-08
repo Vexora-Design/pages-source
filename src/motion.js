@@ -40,7 +40,7 @@ export function initMotion(){
   function syncScroll(){
    if(lenis){lenis.destroy();gsap.ticker.remove(tick);lenis=null;}
    if(!desktop.matches||document.documentElement.scrollHeight<=window.innerHeight+4)return;
-   lenis=new Lenis({lerp:.12,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node instanceof Element&&Boolean(node.closest('[data-lenis-prevent],dialog')),stopInertiaOnNavigate:true});
+   lenis=new Lenis({lerp:.12,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node instanceof Element&&Boolean(node.closest('[data-lenis-prevent],dialog,.fancybox__container')),stopInertiaOnNavigate:true});
    lenis.on('scroll',ScrollTrigger.update);
    tick=time=>lenis?.raf(time*1000);
    gsap.ticker.add(tick);
@@ -48,7 +48,7 @@ export function initMotion(){
   syncScroll();desktop.addEventListener('change',syncScroll);
   // Preserve native anchor/hash/history behavior and skip-link accessibility.
   function onClick(e){
-   if(!lenis||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   if(!lenis||document.querySelector('.fancybox__container')||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    const link=e.target instanceof Element?e.target.closest('a[href^="#"]'):null;
    if(!link||link.classList.contains('skip')||link.target||link.hasAttribute('download'))return;
    const hash=link.getAttribute('href');if(!hash||hash==='#')return;

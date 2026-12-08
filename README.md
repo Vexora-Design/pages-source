@@ -52,3 +52,6 @@ Both build commands prerender the Persian homepage and generate bilingual HTML c
 
 ## Motion system
 GSAP + ScrollTrigger: one intro sequence and restrained once-only viewport reveals. Lenis: optional desktop wheel smoothing; native touch, anchors, keyboard, and history remain intact. Native same-origin cross-document View Transitions: 180ms exit, 360ms entry with normal navigation fallback. Gallery filter: short exit and entry. No loading mask or required JS for content. Respect reduced motion, avoid smooth scrolling in dialogs, and do not animate every hover. Shared motion module src/motion.js is lazily loaded on home and static case studies.
+
+## Fancybox (staging)
+The official @fancyapps/ui v6 package replaces the native lightbox. Gallery groups are scoped to each project or the currently rendered filtered collection. Original image links work without JavaScript. The same delegated integration loads on static case study pages. Lenis ignores Fancybox overlays. Fancybox v6 is commercial software: https://fancyapps.com/pricing/. Development/staging evaluation is permitted; obtain the applicable license before merging and publishing to production. No license purchase or approval is assumed.
