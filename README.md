@@ -49,3 +49,6 @@ A website entry can provide optional `images` (array of objects containing `imag
 
 ## Portfolio v3: static project pages and SEO
 Both build commands prerender the Persian homepage and generate bilingual HTML case studies at /projects/<id>/ and /en/projects/<id>/. Project detail pages do not require JavaScript. Development server does not generate these static routes; use npm run build:local and npm run preview to review them. Software projects are separated from website concepts. Set reviewed: true only after real images and descriptions are approved; incomplete pages remain noindex and are excluded from sitemap.xml. Canonical origin follows the published CNAME vexorastudio.ir. Home hydration preserves the existing language preference. The Vite SSR bundle is temporary and not deployed.
+
+## Motion system
+GSAP + ScrollTrigger: one intro sequence and restrained once-only viewport reveals. Lenis: optional desktop wheel smoothing; native touch, anchors, keyboard, and history remain intact. Native same-origin cross-document View Transitions: 180ms exit, 360ms entry with normal navigation fallback. Gallery filter: short exit and entry. No loading mask or required JS for content. Respect reduced motion, avoid smooth scrolling in dialogs, and do not animate every hover. Shared motion module src/motion.js is lazily loaded on home and static case studies.
