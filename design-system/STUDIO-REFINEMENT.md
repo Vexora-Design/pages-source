@@ -24,3 +24,6 @@ No new dependencies. Remove unused Lenis dependency. Existing project images, ga
 Run `npm run skills:install` in a local Codex checkout to install both upstream skills with their supporting files. This is intentionally opt-in and not part of the production build. The current patch uses the retrieved skill guidance, not the full upstream automated gate.
 
 Run `npm install`, `npm run check`, `npm run build:local`. Review the home, service and project pages at 390, 768, 1024 and 1440px in both languages; verify keyboard, reduced motion, link navigation and full image frames. Browser screenshots and the upstream Taste gate are not asserted by source-only checks.
+
+## Browser regression checks
+CI installs Playwright only after the production build and serves that built output on localhost. The regression script checks 390, 768, 1024 and 1440px, Persian and English home, Persian services and project pages, image loading, horizontal overflow, menu open/close/focus restoration, direct project navigation, reduced-motion and uncaught browser errors. Full-page screenshots are uploaded as CI artifacts; automated smoke checks do not replace human visual review or the full upstream Taste gate.

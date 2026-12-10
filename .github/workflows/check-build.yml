@@ -26,3 +26,21 @@ jobs:
         run: npm run check
       - name: Build to temporary sibling directory
         run: npm run build -- --out "$RUNNER_TEMP/vexora-build"
+      - name: Install browser smoke-test tooling
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check responsive layout and interactions in Chromium
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/vexora-build" > "$RUNNER_TEMP/vexora-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/check-browser.mjs http://127.0.0.1:4173 "$RUNNER_TEMP/vexora-screenshots"
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vexora-browser-screenshots
+          path: ${{ runner.temp }}/vexora-screenshots
+          if-no-files-found: warn
