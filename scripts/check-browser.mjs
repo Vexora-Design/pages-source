@@ -54,7 +54,8 @@ try{
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     assert.ok(await toggle.evaluate(el=>document.activeElement===el),'Escape should restore focus');
     await toggle.click();
-    await page.locator('.hero-copy h1').click();
+    // The dropdown may cover the heading; click the visible page below the menu.
+    await page.mouse.click(10,850);
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
    }
    await cover.click();
