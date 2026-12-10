@@ -25,5 +25,4 @@ Run `npm run skills:install` in a local Codex checkout to install both upstream 
 
 Run `npm install`, `npm run check`, `npm run build:local`. Review the home, service and project pages at 390, 768, 1024 and 1440px in both languages; verify keyboard, reduced motion, link navigation and full image frames. Browser screenshots and the upstream Taste gate are not asserted by source-only checks.
 
-## Browser regression checks
-CI installs Playwright only after the production build and serves that built output on localhost. The regression script checks 390, 768, 1024 and 1440px, Persian and English home, Persian services and project pages, image loading, horizontal overflow, menu open/close/focus restoration, direct project navigation, reduced-motion and uncaught browser errors. Full-page screenshots are uploaded as CI artifacts; automated smoke checks do not replace human visual review or the full upstream Taste gate.
+Automated CI is intentionally limited to source checks and the standard build. Browser automation (Playwright/Chromium) is not part of this project's validation pipeline.
