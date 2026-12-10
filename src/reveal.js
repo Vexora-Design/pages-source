@@ -1,15 +1,16 @@
 import { animate } from 'motion/mini';
 import { orderRevealItems, revealDelay } from './reveal-order.js';
 
-const selector='.hero-copy > *, .hero-image, .section-heading > *, .web-card, .filters, .render-carousel, .service-list > article, .visual-service-tile, .visual-why-copy > h2, .visual-why-copy > p, .why-tags, .why-accordion, .why-mosaic, .services-hero-copy > *, .service-feature > *, .contact-inner > div > *, .contact-inner address > a, .case-intro > *, .project-hero-image, .case-contact > *, .contact-panel > *, .case-carousel, .case-empty, .case-detail > h2, .case-highlight, .services-hero:not(.visual-services-hero) > *, .service-hero-mosaic, .services-jump, .service-detail > *, .why-home > h2, .why-grid > article, .service-process > h2, .process-grid > article, .services-final > *, .service-cta, .case-links, .footer > *';
+// Only the first-view hierarchy and the work mosaic receive entrance motion.
+const selector='.hero-copy > *, .hero-image, .services-hero-copy > *, .service-hero-mosaic, .project-hero .case-intro > *, .project-hero-image, .why-mosaic';
 const ease=[.22,1,.36,1];
-const config={distance:30,duration:.64,stagger:.085,maxDelay:.34};
+const config={distance:12,duration:.42,stagger:.055,maxDelay:.165};
 
 export function initReveal(){
  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
  const records=new Map(),queue=new Set();
  const compact=matchMedia('(max-width: 760px)').matches;
- const distance=compact?18:config.distance;
+ const distance=compact?8:config.distance;
  let raf=0,disposed=false;
  const nav=performance.getEntriesByType('navigation')[0];
  const restored=Boolean(location.hash)||nav?.type==='back_forward';
@@ -36,11 +37,11 @@ export function initReveal(){
    // Animate explicit opacity and translateY keyframes; the prerendered HTML remains visible without JS.
    el.style.opacity='0';el.style.transform='translateY('+distance+'px)';
    el.setAttribute('data-reveal-state','running');
-   const delay=revealDelay(started++,compact ? .045:config.stagger,compact ? .14:config.maxDelay);
+   const delay=revealDelay(started++,compact ? .035:config.stagger,compact ? .105:config.maxDelay);
    try{
     const heroImage=el.classList.contains('hero-image');
-    const frames={opacity:[0,1],transform:['translateY('+distance+'px)','translateY(0px)'],...(heroImage?{clipPath:['inset(12% 0 0 0)','inset(0% 0 0 0)']}:{})};
-    state.animation=animate(el,frames,{duration:compact ? .36 : heroImage ? .85 : config.duration,delay,ease});
+    const frames={opacity:[0,1],transform:['translateY('+distance+'px)','translateY(0px)']};
+    state.animation=animate(el,frames,{duration:compact ? .28 : heroImage ? .56 : config.duration,delay,ease});
     Promise.resolve(state.animation).then(()=>{if(!disposed){el.style.removeProperty('clip-path');el.removeAttribute('data-reveal-state');el.style.removeProperty('opacity');el.style.removeProperty('transform');}}).catch(()=>finish(el));
    }catch{finish(el);}
   }

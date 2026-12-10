@@ -29,7 +29,7 @@ assert.ok(software.length>=3);
 assert.equal(isIndexableProject({reviewed:true,image:null}),false);
 assert.equal(isIndexableProject({reviewed:true,image:'a.webp'}),true);
 const motion=readFileSync(path.join(root,'src/motion.js'),'utf8');
-for(const marker of ['initReveal','new Lenis','prefers-reduced-motion','animateGallery'])assert.ok(motion.includes(marker),'Missing motion integration: '+marker);
+for(const marker of ['initReveal','prefers-reduced-motion','animateGallery'])assert.ok(motion.includes(marker),'Missing motion integration: '+marker);
 assert.ok(readFileSync(path.join(root,'src/styles.css'),'utf8').includes('@view-transition'));
 assert.ok(readFileSync(path.join(root,'scripts/prerender.mjs'),'utf8').includes('cssLinks+motionScripts'));
 console.log('OK gallery navigation, project IDs, image metadata and motion integration');
@@ -44,8 +44,12 @@ const reveal=readFileSync(path.join(root,'src/reveal.js'),'utf8');
 for(const marker of ['motion/mini','IntersectionObserver','MutationObserver','orderRevealItems','revealDelay'])assert.ok(reveal.includes(marker));
 assert.deepEqual(orderRevealItems([{top:205,index:3},{top:105,index:2},{top:101,index:1},{top:20,index:0}]).map(x=>x.index),[0,1,2,3]);
 assert.equal(revealDelay(0),0);assert.equal(revealDelay(2),.17);assert.equal(revealDelay(20),.34);
-for(const name of ['SpotlightCard','Magnet','GradientText','SideRays'])assert.ok(app.includes('<'+name),'Missing React Bits usage '+name);
-console.log('OK visual order, capped stagger and React Bits integration');
+for(const name of ['SpotlightCard','Magnet','GradientText','SideRays'])assert.ok(!app.includes('<'+name),'Unnecessary decorative effect: '+name);
+assert.ok(!motion.includes('new Lenis')&&!motion.includes("from 'lenis'"));
+assert.ok(!reveal.includes('.web-card,')&&!reveal.includes('.visual-service-tile,'));
+assert.ok(app.includes('studio-label')&&app.includes('pointerdown'));
+
+console.log('OK visual order, capped stagger and limited entrance motion');
 
 assert.equal(websites.filter(p=>p.image).length,3);
 assert.equal(software.filter(p=>p.image).length,5);
@@ -131,3 +135,7 @@ for(const name of ['web','seo','software','visual','3d','ceramic','portal','layo
 assert.ok(brandCss.includes('--footer-bg:#1b1b1b')&&brandCss.includes('footer-contact-value'));
 for(const lang of ['fa','en']){const html=renderServicesPage({lang,base:'/',origin:'https://vexorastudio.ir',cssLinks:'',motionScripts:'',projects,esc:String});assert.equal((html.match(/class="footer-contact-value"/g)||[]).length,4);assert.equal((html.match(/class="footer-contact-icon"/g)||[]).length,4);assert.ok(html.includes('dir="ltr">emad.gh.09@gmail.com'));}
 console.log('OK neutral footer and isolated contact values');
+
+for(const marker of ['--ease-ui:', '--time-press:120ms', '.button:active', 'object-fit:contain;transform:none!important', '#websites .website-card:first-child','@media(prefers-reduced-motion:reduce)'])assert.ok(brandCss.includes(marker),'Missing studio design rule: '+marker);
+assert.ok(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).scripts['skills:install'].includes('emilkowalski/skills'));
+console.log('OK studio editorial layout, native scrolling, direct imagery and interaction tokens');
